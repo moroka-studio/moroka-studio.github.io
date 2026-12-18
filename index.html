@@ -1,1 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08080d">
+<meta name="description" content="MOROKA STUDIO — Independent Digital Studio">
+<title>MOROKA STUDIO</title>
 
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#08080d;
+  --panel:rgba(20,19,30,.76);
+  --panel2:#15141e;
+  --text:#f5f3fc;
+  --muted:#a09cad;
+  --purple:#a287ff;
+  --purple2:#7652e8;
+  --border:rgba(255,255,255,.09);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Manrope,sans-serif;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1120px,90%);margin:auto}
+
+/* ANIMATED BACKGROUND */
+
+#world{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+  pointer-events:none;
+}
+.background-glow{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 25%,rgba(105,75,190,.12),transparent 38%),
+    radial-gradient(ellipse at 85% 65%,rgba(85,60,150,.10),transparent 40%),
+    linear-gradient(180deg,rgba(8,8,13,.25),rgba(8,8,13,.65));
+}
+
+/* HEADER */
+
+header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:100;
+  background:rgba(8,8,13,.76);
+  backdrop-filter:blur(22px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font-size:19px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.logo span,.footer-logo span{color:var(--purple)}
+.nav-right{display:flex;align-items:center;gap:25px}
+.nav-links{display:flex;gap:23px}
+.nav-links a{
+  font-size:11px;
+  color:var(--muted);
+  transition:.25s;
+}
+.nav-links a:hover{color:white}
+
+.lang{
+  display:flex;
+  gap:4px;
+  padding:4px;
+  background:#191824;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.lang button{
+  color:var(--muted);
+  background:transparent;
+  border:0;
+  padding:7px 10px;
+  border-radius:7px;
+  cursor:pointer;
+  font-size:11px;
+  font-weight:800;
+  transition:.25s;
+}
+.lang button.active{background:var(--purple2);color:white}
+
+/* HERO */
+
+main{transition:opacity .25s,transform .25s}
+main.lang-switching{opacity:0;transform:translateY(5px)}
+
+.hero{
+  min-height:780px;
+  display:flex;
+  align-items:center;
+  padding:120px 0 75px;
+  position:relative;
+}
+.hero-content{position:relative;z-index:2}
+.eyebrow,.section-label{
+  color:var(--purple);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:4px;
+  margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(48px,8vw,88px);
+  line-height:1.08;
+  letter-spacing:-4px;
+  font-weight:800;
+}
+.gradient{
+  background:linear-gradient(105deg,#d1c3ff,#9674ff 55%,#7652e8);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.hero-description{
+  max-width:550px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  margin-top:27px;
+}
+.hero-buttons{
+  display:flex;
+  gap:13px;
+  margin-top:35px;
+  flex-wrap:wrap;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px 24px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
+  transition:.25s;
+}
+.btn-primary{
+  background:linear-gradient(110deg,#8967f1,#6945d1);
+  box-shadow:0 8px 35px rgba(103,68,217,.25);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(103,68,217,.4)}
+.btn-secondary{border:1px solid var(--border);background:rgba(255,255,255,.025)}
+.btn-secondary:hover{border-color:var(--purple);transform:translateY(-3px)}
+
+.hero-bottom{
+  display:flex;
+  gap:50px;
+  margin-top:90px;
+  flex-wrap:wrap;
+}
+.hero-stat strong{font-size:25px;display:block}
+.hero-stat small{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.5px;
+}
+
+/* GENERAL SECTIONS */
+
+section{padding:105px 0;scroll-margin-top:75px}
+.section-title{
+  font-size:clamp(30px,5vw,48px);
+  letter-spacing:-2px;
+  margin-bottom:15px;
+}
+.section-description{
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+  max-width:660px;
+}
+.section-dark{
+  background:rgba(12,11,19,.78);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(5px);
+}
+
+/* PROJECTS */
+
+.project-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
+  margin-top:45px;
+}
+.project-card{
+  background:linear-gradient(145deg,rgba(29,27,43,.88),rgba(15,14,23,.88));
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:28px;
+  min-height:215px;
+  transition:.3s;
+  backdrop-filter:blur(10px);
+}
+.project-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(162,135,255,.55);
+  box-shadow:0 15px 45px rgba(0,0,0,.2);
+}
+.project-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:28px}
+.project-number{color:var(--purple);font-size:10px;font-weight:800;letter-spacing:2px}
+.status{
+  font-size:9px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:6px 10px;
+  color:#c2b2ff;
+  background:rgba(146,112,255,.08);
+}
+.status.developing{color:#e1c48e}
+.status.planned{color:#aaa8b5}
+.project-card h3{font-size:21px;margin-bottom:10px}
+.project-card p{color:var(--muted);font-size:12px;line-height:1.9}
+.project-type{
+  color:#b2a9c9;
+  font-size:9px;
+  letter-spacing:1.5px;
+  margin-top:23px;
+  font-weight:800;
+}
+
+/* ABOUT */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  margin-top:40px;
+  align-items:center;
+}
+.about-text p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:2.1;
+  margin-bottom:18px;
+}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.value{
+  padding:23px 18px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:14px;
+  backdrop-filter:blur(10px);
+}
+.value-icon{color:var(--purple);font-size:22px;margin-bottom:13px}
+.value h4{font-size:12px;margin-bottom:8px}
+.value p{font-size:10px;color:var(--muted);line-height:1.8}
+
+/* FACTS */
+
+.facts-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:40px;
+}
+.fact{
+  padding:27px 20px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  backdrop-filter:blur(10px);
+}
+.fact strong{
+  display:block;
+  font-size:36px;
+  letter-spacing:-2px;
+  color:var(--purple);
+  margin-bottom:8px;
+}
+.fact span{display:block;font-size:11px;font-weight:700}
+.fact p{color:var(--muted);font-size:10px;line-height:1.8;margin-top:9px}
+
+/* DIRECTIONS */
+
+.directions-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:40px;
+}
+.direction{
+  padding:29px 24px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:15px;
+  transition:.3s;
+  backdrop-filter:blur(10px);
+}
+.direction:hover{border-color:var(--purple);transform:translateY(-4px)}
+.direction-icon{
+  width:45px;height:45px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:rgba(150,116,255,.12);
+  color:var(--purple);
+  font-size:20px;
+  margin-bottom:22px;
+}
+.direction h3{font-size:15px;margin-bottom:11px}
+.direction p{color:var(--muted);font-size:11px;line-height:1.9}
+
+/* STORY */
+
+.story-intro{
+  max-width:790px;
+  margin:35px 0 65px;
+}
+.story-intro p{
+  font-size:15px;
+  color:var(--muted);
+  line-height:2.1;
+  margin-bottom:20px;
+}
+.story-intro p:first-child{color:var(--text);font-size:19px;font-weight:600}
+
+.story-chapter{
+  display:grid;
+  grid-template-columns:150px 1fr;
+  gap:35px;
+  padding:38px 0;
+  border-top:1px solid var(--border);
+}
+.chapter-number{
+  color:var(--purple);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2px;
+  padding-top:5px;
+}
+.chapter-content h3{
+  font-size:23px;
+  letter-spacing:-.5px;
+  margin-bottom:17px;
+}
+.chapter-content p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:2.1;
+  max-width:750px;
+  margin-bottom:15px;
+}
+.chapter-date{
+  display:inline-block;
+  color:var(--purple);
+  font-size:10px;
+  letter-spacing:1.5px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+.story-highlight{
+  margin-top:35px;
+  padding:35px;
+  border:1px solid rgba(162,135,255,.25);
+  border-radius:17px;
+  background:linear-gradient(120deg,rgba(112,75,220,.12),rgba(18,17,27,.7));
+}
+.story-highlight h3{font-size:19px;margin-bottom:12px}
+.story-highlight p{font-size:12px;color:var(--muted);line-height:2}
+
+/* TIMELINE */
+
+.timeline{position:relative;max-width:800px;margin:45px auto 0}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:8px;top:8px;bottom:10px;
+  width:1px;
+  background:linear-gradient(var(--purple),rgba(150,116,255,.04));
+}
+.timeline-item{position:relative;padding:0 0 38px 38px}
+.timeline-dot{
+  position:absolute;left:2px;top:5px;
+  width:13px;height:13px;
+  background:var(--purple);
+  border:3px solid #0c0b13;
+  border-radius:50%;
+  box-shadow:0 0 15px rgba(150,116,255,.5);
+}
+.timeline-date{color:var(--purple);font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:9px}
+.timeline-item h3{font-size:17px;margin-bottom:8px}
+.timeline-item p{color:var(--muted);font-size:12px;line-height:1.9;max-width:650px}
+
+/* PHILOSOPHY */
+
+.quote{
+  border-left:2px solid var(--purple);
+  padding:12px 0 12px 30px;
+  max-width:850px;
+  margin-top:35px;
+}
+.quote p{
+  font-size:clamp(20px,3.4vw,32px);
+  line-height:1.6;
+  font-weight:700;
+  letter-spacing:-.7px;
+}
+.quote span{
+  display:block;
+  margin-top:20px;
+  color:var(--purple);
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+/* ARCHIVE */
+
+.archive-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:40px;
+}
+.archive-card{
+  padding:27px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  transition:.25s;
+}
+.archive-card:hover{border-color:rgba(162,135,255,.5)}
+.archive-number{color:var(--purple);font-size:10px;letter-spacing:2px;font-weight:800}
+.archive-card h3{font-size:16px;margin:14px 0 9px}
+.archive-card p{color:var(--muted);font-size:11px;line-height:1.9}
+.archive-note{
+  margin-top:20px;
+  padding:20px;
+  border:1px dashed rgba(150,116,255,.3);
+  border-radius:12px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+/* CONTACT */
+
+.social-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+  margin-top:40px;
+}
+.social{
+  padding:23px 12px;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  transition:.25s;
+}
+.social:hover{border-color:var(--purple);transform:translateY(-4px)}
+.social strong{font-size:12px;display:block}
+.social span{color:var(--muted);font-size:9px;display:block;margin-top:7px}
+
+footer{padding:30px 0;border-top:1px solid var(--border)}
+.footer-content{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-logo{font-weight:800;font-size:13px;letter-spacing:2px}
+.footer-copy{color:#777583;font-size:10px}
+
+/* ANIMATIONS */
+
+.reveal{
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:850px){
+  .nav-links{gap:13px}
+  .nav-links a{font-size:10px}
+  .facts-grid{grid-template-columns:repeat(2,1fr)}
+  .directions-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+  .nav{height:68px}
+  .nav-links{display:none}
+  .hero{min-height:700px}
+  .hero h1{letter-spacing:-2px}
+  section{padding:80px 0}
+  .project-grid,.about-grid,.archive-grid{grid-template-columns:1fr}
+  .about-grid{gap:30px}
+  .directions-grid{grid-template-columns:1fr}
+  .facts-grid{grid-template-columns:1fr 1fr}
+  .social-grid{grid-template-columns:repeat(2,1fr)}
+  .social:last-child{grid-column:span 2}
+  .hero-bottom{gap:28px}
+  .story-chapter{grid-template-columns:1fr;gap:12px;padding:30px 0}
+  .chapter-content h3{font-size:20px}
+  .story-intro{margin-bottom:40px}
+  .story-highlight{padding:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+    animation-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="background-glow"></div>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">MOROKA<span>.</span></a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#home" data-i18n="navHome">Главная</a>
+        <a href="#projects" data-i18n="navProjects">Проекты</a>
+        <a href="#about" data-i18n="navAbout">О студии</a>
+        <a href="#story" data-i18n="navStory">Наша история</a>
+        <a href="#contact" data-i18n="navContact">Контакты</a>
+      </nav>
+      <div class="lang">
+        <button id="ruBtn" class="active" onclick="setLanguage('ru')">RU</button>
+        <button id="enBtn" onclick="setLanguage('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="mainContent">
+
+<section class="hero" id="home">
+  <div class="container hero-content reveal">
+    <div class="eyebrow">INDEPENDENT DIGITAL STUDIO</div>
+    <h1>
+      <span class="gradient" data-i18n="hero1">Идеи становятся</span><br>
+      <span class="gradient" data-i18n="hero2">реальностью.</span>
+    </h1>
+    <p class="hero-description" data-i18n="heroDesc">
+      Мы создаём цифровые продукты, разрабатываем игры и приложения.
+      Каждая большая история начинается с маленькой идеи.
+    </p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn btn-primary" data-i18n="heroBtn">Наши проекты →</a>
+      <a href="#story" class="btn btn-secondary" data-i18n="storyBtn">Наша история</a>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-stat"><strong>05</strong><small data-i18n="stat1">ПРОЕКТОВ</small></div>
+      <div class="hero-stat"><strong>03</strong><small data-i18n="stat2">НАПРАВЛЕНИЯ</small></div>
+      <div class="hero-stat"><strong>∞</strong><small data-i18n="stat3">ИДЕЙ</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" id="projects">
+  <div class="container">
+    <div class="section-label">OUR WORK</div>
+    <h2 class="section-title" data-i18n="projectsTitle">Наши проекты</h2>
+    <p class="section-description" data-i18n="projectsDesc">
+      Пять проектов, пять разных идей и множество возможностей для развития.
+    </p>
+
+    <div class="project-grid">
+      <article class="project-card reveal">
+        <div class="project-top"><span class="project-number">PROJECT 01</span><span class="status" data-i18n="ready">Готов</span></div>
+        <h3>AutoCrypto Empire</h3>
+        <p data-i18n="autoDesc">Экономическая игра о покупке, продаже и развитии автомобильного бизнеса.</p>
+        <div class="project-type">GAME DEVELOPMENT</div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-top"><span class="project-number">PROJECT 02</span><span class="status" data-i18n="ready">Готов</span></div>
+        <h3>Vidoxny</h3>
+        <p data-i18n="vidDesc">Веб-приложение с дневником, статистикой, достижениями и инструментами поддержки.</p>
+        <div class="project-type">APPLICATION DEVELOPMENT</div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-top"><span class="project-number">PROJECT 03</span><span class="status developing" data-i18n="dev">В разработке</span></div>
+        <h3>Aerox AI</h3>
+        <p data-i18n="aeroxDesc">Экспериментальный ИИ-проект для анализа игрового процесса Geometry Dash.</p>
+        <div class="project-type">AI TECHNOLOGY</div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-top"><span class="project-number">PROJECT 04</span><span class="status developing" data-i18n="dev">В разработке</span></div>
+        <h3>MINI DRIFT</h3>
+        <p data-i18n="miniDesc">Компактная гоночная игра с видом сверху, автомобилями и дрифтом.</p>
+        <div class="project-type">GAME DEVELOPMENT</div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-top"><span class="project-number">PROJECT 05</span><span class="status planned" data-i18n="planned">Планируется</span></div>
+        <h3>MARK II DRIFT</h3>
+        <p data-i18n="markDesc">Low-poly дрифт-игра в горах с закатной атмосферой, гаражом и мультиплеером.</p>
+        <div class="project-type">GAME DEVELOPMENT</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-label">WHO WE ARE</div>
+    <h2 class="section-title" data-i18n="aboutTitle">О студии</h2>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p data-i18n="about1">MOROKA STUDIO — независимая цифровая студия, которая занимается разработкой игр, приложений и веб-проектов.</p>
+        <p data-i18n="about2">Мы объединяем идеи, дизайн, технологии и эксперименты, чтобы создавать собственные цифровые продукты.</p>
+        <p data-i18n="about3">Наша цель — постоянно учиться, совершенствовать проекты и постепенно создавать портфолио продуктов, которыми можно гордиться.</p>
+      </div>
+
+      <div class="values reveal">
+        <div class="value"><div class="value-icon">✦</div><h4 data-i18n="v1">Креативность</h4><p data-i18n="vd1">Новые идеи и нестандартные решения.</p></div>
+        <div class="value"><div class="value-icon">◈</div><h4 data-i18n="v2">Технологии</h4><p data-i18n="vd2">Изучение современных инструментов.</p></div>
+        <div class="value"><div class="value-icon">◎</div><h4 data-i18n="v3">Качество</h4><p data-i18n="vd3">Внимание к деталям и удобству.</p></div>
+        <div class="value"><div class="value-icon">↗</div><h4 data-i18n="v4">Развитие</h4><p data-i18n="vd4">Постоянное движение вперёд.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark">
+  <div class="container">
+    <div class="section-label">STUDIO FACTS</div>
+    <h2 class="section-title" data-i18n="factsTitle">MOROKA в цифрах</h2>
+    <p class="section-description" data-i18n="factsDesc">Несколько фактов о нашей студии.</p>
+
+    <div class="facts-grid">
+      <div class="fact reveal"><strong>05</strong><span data-i18n="fact1Title">Проектов</span><p data-i18n="fact1Desc">Пять проектов в портфолио студии.</p></div>
+      <div class="fact reveal"><strong>03</strong><span data-i18n="fact2Title">Направления</span><p data-i18n="fact2Desc">Игры, приложения и технологии.</p></div>
+      <div class="fact reveal"><strong>05</strong><span data-i18n="fact3Title">Социальных площадок</span><p data-i18n="fact3Desc">VK, YouTube, Telegram, TikTok и GitHub.</p></div>
+      <div class="fact reveal"><strong>2026</strong><span data-i18n="fact4Title">Год появления бренда</span><p data-i18n="fact4Desc">Год формирования идеи MOROKA STUDIO.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label">WHAT WE DO</div>
+    <h2 class="section-title" data-i18n="directionsTitle">Направления разработки</h2>
+    <p class="section-description" data-i18n="directionsDesc">Три направления, объединённые одной целью — создавать цифровые продукты.</p>
+
+    <div class="directions-grid">
+      <div class="direction reveal">
+        <div class="direction-icon">◈</div>
+        <h3>Game Development</h3>
+        <p data-i18n="direction1">Разработка игр, игровых механик, виртуальных миров и интерактивных проектов.</p>
+      </div>
+      <div class="direction reveal">
+        <div class="direction-icon">▣</div>
+        <h3>App Development</h3>
+        <p data-i18n="direction2">Создание приложений, веб-сервисов и полезных цифровых инструментов.</p>
+      </div>
+      <div class="direction reveal">
+        <div class="direction-icon">✧</div>
+        <h3>AI & Technology</h3>
+        <p data-i18n="direction3">Изучение искусственного интеллекта, автоматизации и новых технологий.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXTENDED STUDIO STORY -->
+
+<section class="section-dark" id="story">
+  <div class="container">
+    <div class="section-label">THE STORY OF MOROKA</div>
+    <h2 class="section-title" data-i18n="storyTitle">История MOROKA STUDIO</h2>
+    <p class="section-description" data-i18n="storySubtitle">История о том, как несколько идей постепенно превратились в собственную цифровую студию.</p>
+
+    <div class="story-intro reveal">
+      <p data-i18n="storyLead">У каждой студии есть момент, с которого всё начинается. У MOROKA STUDIO это была идея создать собственный цифровой продукт.</p>
+      <p data-i18n="storyIntro1">Сначала не было ни большого портфолио, ни готового бренда, ни чёткого понимания того, каким будет следующий шаг. Была только заинтересованность в разработке и желание попробовать сделать что-то своё.</p>
+      <p data-i18n="storyIntro2">Постепенно одна идея приводила к другой. Появлялись новые проекты, новые задачи, первые рабочие версии и понимание того, что разработка может стать не просто увлечением, а отдельным направлением.</p>
+    </div>
+
+    <article class="story-chapter reveal">
+      <div class="chapter-number">CHAPTER 01</div>
+      <div class="chapter-content">
+        <span class="chapter-date">30 NOVEMBER 2026</span>
+        <h3 data-i18n="chapter1Title">Первая искра — AutoCrypto Empire</h3>
+        <p data-i18n="chapter1p1">История будущей студии начинается с AutoCrypto Empire. Идея игры строилась вокруг автомобильного бизнеса: покупать машины, продавать их, развивать своё дело и постепенно расширять возможности игрока.</p>
+        <p data-i18n="chapter1p2">Это был важный поворот: вместо того чтобы просто играть в чужие проекты, появилось желание создать собственный. Нужно было продумать экономику, интерфейс, игровые системы и то, как всё это будет работать вместе.</p>
+        <p data-i18n="chapter1p3">AutoCrypto Empire стало отправной точкой. Именно с этого проекта началось движение к созданию собственной коллекции цифровых продуктов.</p>
+      </div>
+    </article>
+
+    <article class="story-chapter reveal">
+      <div class="chapter-number">CHAPTER 02</div>
+      <div class="chapter-content">
+        <span class="chapter-date">01 DECEMBER 2026</span>
+        <h3 data-i18n="chapter2Title">Новый формат — Vidoxny</h3>
+        <p data-i18n="chapter2p1">Следующим шагом стало приложение «Выдохни», позднее получившее название Vidoxny. Это уже была не игра, а полезный веб-продукт с другой задачей и другой аудиторией.</p>
+        <p data-i18n="chapter2p2">В проекте появились дневник, статистика, достижения, календарь, инструменты поддержки и оформление с несколькими стилями. Постепенно формировалась не просто страница в браузере, а полноценная структура приложения.</p>
+        <p data-i18n="chapter2p3">Работа над Vidoxny помогла расширить представление о разработке. Стало понятно, что студия может заниматься не только развлечениями, но и практическими инструментами, которые решают конкретные задачи.</p>
+      </div>
+    </article>
+
+    <article class="story-chapter reveal">
+      <div class="chapter-number">CHAPTER 03</div>
+      <div class="chapter-content">
+        <span class="chapter-date">07 DECEMBER 2026</span>
+        <h3 data-i18n="chapter3Title">Эксперименты с искусственным интеллектом</h3>
+        <p data-i18n="chapter3p1">Следующим направлением стал Aerox AI — проект, связанный с анализом игрового процесса Geometry Dash.</p>
+        <p data-i18n="chapter3p2">Здесь появились совершенно другие задачи: компьютерное зрение, обнаружение объектов, работа с моделями машинного обучения и эксперименты с YOLO.</p>
+        <p data-i18n="chapter3p3">Не всё получалось с первого раза. Возникали технические ограничения, проблемы с точностью распознавания и вопросы о том, как лучше организовать саму систему. Но именно такие эксперименты помогают понять, как устроены современные технологии.</p>
+      </div>
+    </article>
+
+    <article class="story-chapter reveal">
+      <div class="chapter-number">CHAPTER 04</div>
+      <div class="chapter-content">
+        <span class="chapter-date">18 DECEMBER 2026</span>
+        <h3 data-i18n="chapter4Title">Возвращение к игровым мирам</h3>
+        <p data-i18n="chapter4p1">Игровое направление продолжило развиваться. Появились концепции MINI DRIFT и MARK II DRIFT — два проекта, объединённые автомобильной тематикой, но с разным масштабом и подходом.</p>
+        <p data-i18n="chapter4p2">MINI DRIFT задумывался как компактная игра с видом сверху, автомобилями и дрифтом. MARK II DRIFT получил более масштабную концепцию: горная дорога, закат, гараж рядом с трассой и возможность играть вместе с другими участниками.</p>
+        <p data-i18n="chapter4p3">Эти проекты стали ещё одним шагом в сторону игрового дизайна, проектирования миров и продумывания пользовательского опыта.</p>
+      </div>
+    </article>
+
+    <article class="story-chapter reveal">
+      <div class="chapter-number">CHAPTER 05</div>
+      <div class="chapter-content">
+        <span class="chapter-date">19 DECEMBER 2026</span>
+        <h3 data-i18n="chapter5Title">Появление MOROKA STUDIO</h3>
+        <p data-i18n="chapter5p1">Со временем стало понятно: отдельные проекты нуждаются в общем имени. Названии, под которым можно объединить игры, приложения, технологии и будущие разработки.</p>
+        <p data-i18n="chapter5p2">Так появилась MOROKA STUDIO. Было выбрано название, сформирован фирменный стиль, оформлены социальные площадки и создана основа собственного сайта.</p>
+        <p data-i18n="chapter5p3">MOROKA перестала быть просто названием для одного проекта. Она стала общим брендом, под которым можно развивать разные продукты, не ограничивая себя одной темой.</p>
+      </div>
+    </article>
+
+    <div class="story-highlight reveal">
+      <h3 data-i18n="storyEndTitle">Это только начало истории.</h3>
+      <p data-i18n="storyEndText">У MOROKA STUDIO ещё впереди новые разработки, ошибки, эксперименты и открытия. Не каждый проект станет большим продуктом, не каждая идея дойдёт до релиза. Но каждый завершённый этап даёт опыт для следующего. И именно из таких этапов постепенно строится история студии.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-label">OUR TIMELINE</div>
+    <h2 class="section-title" data-i18n="timelineTitle">Ключевые даты</h2>
+    <p class="section-description" data-i18n="timelineDesc">Краткая хронология основных этапов развития.</p>
+
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">30.11.2026</div>
+        <h3>AutoCrypto Empire</h3>
+        <p data-i18n="t1">Первая большая идея, ставшая началом пути.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">01.12.2026</div>
+        <h3>Vidoxny</h3>
+        <p data-i18n="t2">Начало работы над полезным веб-приложением.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">07.12.2026</div>
+        <h3>Aerox AI</h3>
+        <p data-i18n="t3">Эксперименты с компьютерным зрением и YOLO.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">18.12.2026</div>
+        <h3>MINI DRIFT / MARK II DRIFT</h3>
+        <p data-i18n="t4">Развитие игровых концепций.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">19.12.2026</div>
+        <h3>MOROKA STUDIO</h3>
+        <p data-i18n="t5">Формирование бренда и собственной площадки.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date" data-i18n="futureDate">БУДУЩЕЕ</div>
+        <h3 data-i18n="futureTitle">Следующая глава</h3>
+        <p data-i18n="futureDesc">Новые проекты, развитие продуктов и расширение портфолио.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-dark">
+  <div class="container">
+    <div class="section-label">OUR PHILOSOPHY</div>
+    <h2 class="section-title" data-i18n="philosophyTitle">Философия студии</h2>
+    <div class="quote">
+      <p data-i18n="quoteText">Большие проекты не появляются из ниоткуда. Они начинаются с идеи, проходят через эксперименты и становятся реальностью благодаря работе.</p>
+      <span>MOROKA STUDIO</span>
+    </div>
+  </div>
+</section>
+
+<section id="archive">
+  <div class="container">
+    <div class="section-label">DEVELOPMENT ARCHIVE</div>
+    <h2 class="section-title" data-i18n="archiveTitle">Архив разработки</h2>
+    <p class="section-description" data-i18n="archiveDesc">Место, где постепенно будет собираться история создания наших продуктов.</p>
+
+    <div class="archive-grid">
+      <div class="archive-card reveal">
+        <div class="archive-number">ARCHIVE 01</div>
+        <h3>AutoCrypto Empire</h3>
+        <p data-i18n="archive1">Первая большая идея, с которой начался путь к созданию студии.</p>
+      </div>
+      <div class="archive-card reveal">
+        <div class="archive-number">ARCHIVE 02</div>
+        <h3>Vidoxny</h3>
+        <p data-i18n="archive2">История создания веб-приложения, его функций и интерфейса.</p>
+      </div>
+      <div class="archive-card reveal">
+        <div class="archive-number">ARCHIVE 03</div>
+        <h3>Aerox AI</h3>
+        <p data-i18n="archive3">Эксперименты с компьютерным зрением и моделями обнаружения объектов.</p>
+      </div>
+      <div class="archive-card reveal">
+        <div class="archive-number">ARCHIVE 04</div>
+        <h3>MINI DRIFT / MARK II DRIFT</h3>
+        <p data-i18n="archive4">Игровые концепции, механики и визуальные решения.</p>
+      </div>
+    </div>
+
+    <div class="archive-note reveal" data-i18n="archiveNote">
+      В будущем здесь появятся реальные скриншоты, ранние версии, концепции и материалы разработки.
+    </div>
+  </div>
+</section>
+
+<section class="section-dark" id="contact">
+  <div class="container">
+    <div class="section-label">FIND US ONLINE</div>
+    <h2 class="section-title" data-i18n="contactTitle">Мы в сети</h2>
+    <p class="section-description" data-i18n="contactDesc">Следите за развитием MOROKA STUDIO и нашими проектами.</p>
+
+    <div class="social-grid reveal">
+      <a class="social" href="https://vk.ru/marokastudio" target="_blank" rel="noopener noreferrer"><strong>VK</strong><span>VKontakte</span></a>
+      <a class="social" href="https://youtube.com/@morokastudio" target="_blank" rel="noopener noreferrer"><strong>YouTube</strong><span>Video platform</span></a>
+      <a class="social" href="https://t.me/morokastudio" target="_blank" rel="noopener noreferrer"><strong>Telegram</strong><span>Community</span></a>
+      <a class="social" href="https://www.tiktok.com/@morokostudio" target="_blank" rel="noopener noreferrer"><strong>TikTok</strong><span>Short videos</span></a>
+      <a class="social" href="https://github.com/moroka-studio" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>Development</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <div class="footer-logo">MOROKA<span>.</span></div>
+    <div class="footer-copy">© <span id="year"></span> MOROKA STUDIO. <span data-i18n="rights">Все права защищены.</span></div>
+  </div>
+</footer>
+
+<script>
+/* LANGUAGE */
+
+const translations={
+ru:{
+navHome:"Главная",navProjects:"Проекты",navAbout:"О студии",navStory:"Наша история",navContact:"Контакты",
+hero1:"Идеи становятся",hero2:"реальностью.",
+heroDesc:"Мы создаём цифровые продукты, разрабатываем игры и приложения. Каждая большая история начинается с маленькой идеи.",
+heroBtn:"Наши проекты →",storyBtn:"Наша история",
+stat1:"ПРОЕКТОВ",stat2:"НАПРАВЛЕНИЯ",stat3:"ИДЕЙ",
+projectsTitle:"Наши проекты",projectsDesc:"Пять проектов, пять разных идей и множество возможностей для развития.",
+ready:"Готов",dev:"В разработке",planned:"Планируется",
+autoDesc:"Экономическая игра о покупке, продаже и развитии автомобильного бизнеса.",
+vidDesc:"Веб-приложение с дневником, статистикой, достижениями и инструментами поддержки.",
+aeroxDesc:"Экспериментальный ИИ-проект для анализа игрового процесса Geometry Dash.",
+miniDesc:"Компактная гоночная игра с видом сверху, автомобилями и дрифтом.",
+markDesc:"Low-poly дрифт-игра в горах с закатной атмосферой, гаражом и мультиплеером.",
+aboutTitle:"О студии",
+about1:"MOROKA STUDIO — независимая цифровая студия, которая занимается разработкой игр, приложений и веб-проектов.",
+about2:"Мы объединяем идеи, дизайн, технологии и эксперименты, чтобы создавать собственные цифровые продукты.",
+about3:"Наша цель — постоянно учиться, совершенствовать проекты и постепенно создавать портфолио продуктов, которыми можно гордиться.",
+v1:"Креативность",vd1:"Новые идеи и нестандартные решения.",
+v2:"Технологии",vd2:"Изучение современных инструментов.",
+v3:"Качество",vd3:"Внимание к деталям и удобству.",
+v4:"Развитие",vd4:"Постоянное движение вперёд.",
+factsTitle:"MOROKA в цифрах",factsDesc:"Несколько фактов о нашей студии.",
+fact1Title:"Проектов",fact1Desc:"Пять проектов в портфолио студии.",
+fact2Title:"Направления",fact2Desc:"Игры, приложения и технологии.",
+fact3Title:"Социальных площадок",fact3Desc:"VK, YouTube, Telegram, TikTok и GitHub.",
+fact4Title:"Год появления бренда",fact4Desc:"Год формирования идеи MOROKA STUDIO.",
+directionsTitle:"Направления разработки",directionsDesc:"Три направления, объединённые одной целью — создавать цифровые продукты.",
+direction1:"Разработка игр, игровых механик, виртуальных миров и интерактивных проектов.",
+direction2:"Создание приложений, веб-сервисов и полезных цифровых инструментов.",
+direction3:"Изучение искусственного интеллекта, автоматизации и новых технологий.",
+storyTitle:"История MOROKA STUDIO",
+storySubtitle:"История о том, как несколько идей постепенно превратились в собственную цифровую студию.",
+storyLead:"У каждой студии есть момент, с которого всё начинается. У MOROKA STUDIO это была идея создать собственный цифровой продукт.",
+storyIntro1:"Сначала не было ни большого портфолио, ни готового бренда, ни чёткого понимания того, каким будет следующий шаг. Была только заинтересованность в разработке и желание попробовать сделать что-то своё.",
+storyIntro2:"Постепенно одна идея приводила к другой. Появлялись новые проекты, новые задачи, первые рабочие версии и понимание того, что разработка может стать не просто увлечением, а отдельным направлением.",
+chapter1Title:"Первая искра — AutoCrypto Empire",
+chapter1p1:"История будущей студии начинается с AutoCrypto Empire. Идея игры строилась вокруг автомобильного бизнеса: покупать машины, продавать их, развивать своё дело и постепенно расширять возможности игрока.",
+chapter1p2:"Это был важный поворот: вместо того чтобы просто играть в чужие проекты, появилось желание создать собственный. Нужно было продумать экономику, интерфейс, игровые системы и то, как всё это будет работать вместе.",
+chapter1p3:"AutoCrypto Empire стало отправной точкой. Именно с этого проекта началось движение к созданию собственной коллекции цифровых продуктов.",
+chapter2Title:"Новый формат — Vidoxny",
+chapter2p1:"Следующим шагом стало приложение «Выдохни», позднее получившее название Vidoxny. Это уже была не игра, а полезный веб-продукт с другой задачей и другой аудиторией.",
+chapter2p2:"В проекте появились дневник, статистика, достижения, календарь, инструменты поддержки и оформление с несколькими стилями. Постепенно формировалась не просто страница в браузере, а полноценная структура приложения.",
+chapter2p3:"Работа над Vidoxny помогла расширить представление о разработке. Стало понятно, что студия может заниматься не только развлечениями, но и практическими инструментами, которые решают конкретные задачи.",
+chapter3Title:"Эксперименты с искусственным интеллектом",
+chapter3p1:"Следующим направлением стал Aerox AI — проект, связанный с анализом игрового процесса Geometry Dash.",
+chapter3p2:"Здесь появились совершенно другие задачи: компьютерное зрение, обнаружение объектов, работа с моделями машинного обучения и эксперименты с YOLO.",
+chapter3p3:"Не всё получалось с первого раза. Возникали технические ограничения, проблемы с точностью распознавания и вопросы о том, как лучше организовать саму систему. Но именно такие эксперименты помогают понять, как устроены современные технологии.",
+chapter4Title:"Возвращение к игровым мирам",
+chapter4p1:"Игровое направление продолжило развиваться. Появились концепции MINI DRIFT и MARK II DRIFT — два проекта, объединённые автомобильной тематикой, но с разным масштабом и подходом.",
+chapter4p2:"MINI DRIFT задумывался как компактная игра с видом сверху, автомобилями и дрифтом. MARK II DRIFT получил более масштабную концепцию: горная дорога, закат, гараж рядом с трассой и возможность играть вместе с другими участниками.",
+chapter4p3:"Эти проекты стали ещё одним шагом в сторону игрового дизайна, проектирования миров и продумывания пользовательского опыта.",
+chapter5Title:"Появление MOROKA STUDIO",
+chapter5p1:"Со временем стало понятно: отдельные проекты нуждаются в общем имени. Названии, под которым можно объединить игры, приложения, технологии и будущие разработки.",
+chapter5p2:"Так появилась MOROKA STUDIO. Было выбрано название, сформирован фирменный стиль, оформлены социальные площадки и создана основа собственного сайта.",
+chapter5p3:"MOROKA перестала быть просто названием для одного проекта. Она стала общим брендом, под которым можно развивать разные продукты, не ограничивая себя одной темой.",
+storyEndTitle:"Это только начало истории.",
+storyEndText:"У MOROKA STUDIO ещё впереди новые разработки, ошибки, эксперименты и открытия. Не каждый проект станет большим продуктом, не каждая идея дойдёт до релиза. Но каждый завершённый этап даёт опыт для следующего. И именно из таких этапов постепенно строится история студии.",
+timelineTitle:"Ключевые даты",timelineDesc:"Краткая хронология основных этапов развития.",
+t1:"Первая большая идея, ставшая началом пути.",
+t2:"Начало работы над полезным веб-приложением.",
+t3:"Эксперименты с компьютерным зрением и YOLO.",
+t4:"Развитие игровых концепций.",
+t5:"Формирование бренда и собственной площадки.",
+futureDate:"БУДУЩЕЕ",futureTitle:"Следующая глава",futureDesc:"Новые проекты, развитие продуктов и расширение портфолио.",
+philosophyTitle:"Философия студии",
+quoteText:"Большие проекты не появляются из ниоткуда. Они начинаются с идеи, проходят через эксперименты и становятся реальностью благодаря работе.",
+archiveTitle:"Архив разработки",archiveDesc:"Место, где постепенно будет собираться история создания наших продуктов.",
+archive1:"Первая большая идея, с которой начался путь к созданию студии.",
+archive2:"История создания веб-приложения, его функций и интерфейса.",
+archive3:"Эксперименты с компьютерным зрением и моделями обнаружения объектов.",
+archive4:"Игровые концепции, механики и визуальные решения.",
+archiveNote:"В будущем здесь появятся реальные скриншоты, ранние версии, концепции и материалы разработки.",
+contactTitle:"Мы в сети",contactDesc:"Следите за развитием MOROKA STUDIO и нашими проектами.",
+rights:"Все права защищены."
+},
+en:{
+navHome:"Home",navProjects:"Projects",navAbout:"About",navStory:"Our story",navContact:"Contact",
+hero1:"Ideas become",hero2:"reality.",
+heroDesc:"We create digital products, develop games and applications. Every great story begins with a small idea.",
+heroBtn:"Our projects →",storyBtn:"Our story",
+stat1:"PROJECTS",stat2:"DIRECTIONS",stat3:"IDEAS",
+projectsTitle:"Our projects",projectsDesc:"Five projects, five different ideas and countless opportunities to grow.",
+ready:"Completed",dev:"In development",planned:"Planned",
+autoDesc:"An economic game about buying, selling and building an automotive business.",
+vidDesc:"A web application featuring a journal, statistics, achievements and support tools.",
+aeroxDesc:"An experimental AI project for analyzing Geometry Dash gameplay.",
+miniDesc:"A compact top-down racing game featuring cars and drifting.",
+markDesc:"A low-poly mountain drifting game with sunset atmosphere, a garage and multiplayer.",
+aboutTitle:"About the studio",
+about1:"MOROKA STUDIO is an independent digital studio focused on developing games, applications and web projects.",
+about2:"We combine ideas, design, technology and experimentation to create our own digital products.",
+about3:"Our goal is to keep learning, improve our projects and gradually build a portfolio of products we can be proud of.",
+v1:"Creativity",vd1:"New ideas and unconventional solutions.",
+v2:"Technology",vd2:"Exploring modern tools.",
+v3:"Quality",vd3:"Attention to detail and usability.",
+v4:"Growth",vd4:"Always moving forward.",
+factsTitle:"MOROKA in numbers",factsDesc:"A few facts about our studio.",
+fact1Title:"Projects",fact1Desc:"Five projects in the studio portfolio.",
+fact2Title:"Directions",fact2Desc:"Games, applications and technology.",
+fact3Title:"Social platforms",fact3Desc:"VK, YouTube, Telegram, TikTok and GitHub.",
+fact4Title:"Brand established",fact4Desc:"The year the MOROKA STUDIO idea took shape.",
+directionsTitle:"Our fields",directionsDesc:"Three fields united by one goal — creating digital products.",
+direction1:"Development of games, gameplay mechanics, virtual worlds and interactive projects.",
+direction2:"Creating applications, web services and useful digital tools.",
+direction3:"Exploring artificial intelligence, automation and emerging technologies.",
+storyTitle:"The story of MOROKA STUDIO",
+storySubtitle:"How several ideas gradually turned into an independent digital studio.",
+storyLead:"Every studio has a moment where its story begins. For MOROKA STUDIO, it was the idea of creating an original digital product.",
+storyIntro1:"At first, there was no large portfolio, established brand or clear understanding of what the next step would be. There was simply an interest in development and a desire to try building something of our own.",
+storyIntro2:"Gradually, one idea led to another. New projects, new challenges and the first working versions appeared. Development began to feel like more than a hobby — it became a direction of its own.",
+chapter1Title:"The first spark — AutoCrypto Empire",
+chapter1p1:"The story of the future studio begins with AutoCrypto Empire. The game idea revolved around the automotive business: buying cars, selling them, growing a business and gradually expanding the player's possibilities.",
+chapter1p2:"It was an important turning point. Instead of simply playing other people's projects, the goal became to create something original. The economy, interface and gameplay systems all needed to work together.",
+chapter1p3:"AutoCrypto Empire became the starting point. This project began the journey toward building a collection of original digital products.",
+chapter2Title:"A new format — Vidoxny",
+chapter2p1:"The next step was the Vydohni application, later named Vidoxny. It was no longer a game, but a useful web product with a different purpose and audience.",
+chapter2p2:"The project gained a journal, statistics, achievements, a calendar, support tools and several visual styles. It gradually became more than a browser page — it developed into a structured application.",
+chapter2p3:"Working on Vidoxny expanded the idea of what the studio could do. It became clear that development was not only about entertainment, but also about practical tools that solve real problems.",
+chapter3Title:"Experiments with artificial intelligence",
+chapter3p1:"The next direction was Aerox AI — a project focused on analyzing Geometry Dash gameplay.",
+chapter3p2:"This introduced completely different challenges: computer vision, object detection, machine learning models and experiments with YOLO.",
+chapter3p3:"Not everything worked on the first attempt. There were technical limitations, recognition accuracy issues and questions about system design. But experiments like these help reveal how modern technology works.",
+chapter4Title:"Returning to game worlds",
+chapter4p1:"The gaming direction continued to grow. MINI DRIFT and MARK II DRIFT emerged as two automotive projects with different scales and approaches.",
+chapter4p2:"MINI DRIFT was imagined as a compact top-down game with cars and drifting. MARK II DRIFT received a larger concept: a mountain road, sunset atmosphere, a garage near the track and multiplayer.",
+chapter4p3:"These projects became another step toward game design, world-building and thoughtful user experience.",
+chapter5Title:"The birth of MOROKA STUDIO",
+chapter5p1:"Eventually, it became clear that separate projects needed a shared identity — a name that could unite games, applications, technology and future development.",
+chapter5p2:"That is how MOROKA STUDIO emerged. The name was chosen, a visual identity was established, social platforms were set up and the foundation for a studio website was created.",
+chapter5p3:"MOROKA stopped being just a name for one project. It became a shared brand under which different products could grow without being limited to a single topic.",
+storyEndTitle:"This is only the beginning.",
+storyEndText:"MOROKA STUDIO still has new developments, mistakes, experiments and discoveries ahead. Not every project will become a major product, and not every idea will reach release. But every completed stage brings experience for the next one. That is how the studio's story is gradually built.",
+timelineTitle:"Key dates",timelineDesc:"A short timeline of the studio's main milestones.",
+t1:"The first major idea that started the journey.",
+t2:"The beginning of a useful web application.",
+t3:"Experiments with computer vision and YOLO.",
+t4:"The development of game concepts.",
+t5:"The formation of the brand and its own platform.",
+futureDate:"THE FUTURE",futureTitle:"The next chapter",futureDesc:"New projects, product development and portfolio growth.",
+philosophyTitle:"Our philosophy",
+quoteText:"Great projects do not appear out of nowhere. They begin as ideas, go through experimentation and become reality through work.",
+archiveTitle:"Development archive",archiveDesc:"A place to gradually collect the stories behind our products.",
+archive1:"The first major idea that started the journey toward creating the studio.",
+archive2:"The story of the web application, its features and interface.",
+archive3:"Experiments with computer vision and object detection models.",
+archive4:"Game concepts, mechanics and visual decisions.",
+archiveNote:"Real screenshots, early versions, concepts and development materials will be added here in the future.",
+contactTitle:"Find us online",contactDesc:"Follow the development of MOROKA STUDIO and our projects.",
+rights:"All rights reserved."
+};
+
+let currentLanguage="ru";
+let switching=false;
+
+function setLanguage(lang){
+  if(lang===currentLanguage||switching)return;
+  switching=true;
+  const main=document.getElementById("mainContent");
+  main.classList.add("lang-switching");
+
+  setTimeout(()=>{
+    document.documentElement.lang=lang;
+    document.querySelectorAll("[data-i18n]").forEach(el=>{
+      const key=el.dataset.i18n;
+      if(translations[lang][key]!==undefined){
+        el.textContent=translations[lang][key];
+      }
+    });
+    document.getElementById("ruBtn").classList.toggle("active",lang==="ru");
+    document.getElementById("enBtn").classList.toggle("active",lang==="en");
+    currentLanguage=lang;
+    requestAnimationFrame(()=>{
+      main.classList.remove("lang-switching");
+      setTimeout(()=>switching=false,300);
+    });
+  },250);
+}
+
+/* REVEAL ANIMATIONS */
+
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* FLOATING CUBES + INTERACTIVE SMOKE */
+
+(function(){
+  const canvas=document.getElementById("world");
+  const ctx=canvas.getContext("2d",{alpha:true});
+  if(!ctx)return;
+
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width=0,height=0,dpr=1;
+  let lastTime=0;
+  let paused=false;
+
+  const cubeCount=window.innerWidth<600?4:7;
+  const smokeCount=window.innerWidth<600?45:95;
+  const cubes=[];
+  const smoke=[];
+
+  const random=(a,b)=>Math.random()*(b-a)+a;
+
+  function resize(){
+    width=window.innerWidth;
+    height=window.innerHeight;
+    dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=Math.floor(width*dpr);
+    canvas.height=Math.floor(height*dpr);
+    canvas.style.width=width+"px";
+    canvas.style.height=height+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  function makeCube(){
+    return {
+      x:random(0,width),
+      y:random(0,height),
+      size:random(16,42),
+      z:random(.45,1.15),
+      angle:random(0,Math.PI*2),
+      speed:random(.00012,.0003),
+      drift:random(.08,.28),
+      phase:random(0,Math.PI*2),
+      opacity:random(.13,.33)
+    };
+  }
+
+  function makeSmoke(){
+    return {
+      x:random(0,width),
+      y:random(0,height),
+      vx:random(-.08,.08),
+      vy:random(-.12,.04),
+      radius:random(1.1,3.1),
+      alpha:random(.035,.12),
+      phase:random(0,Math.PI*2)
+    };
+  }
+
+  function init(){
+    resize();
+    for(let i=0;i<cubeCount;i++)cubes.push(makeCube());
+    for(let i=0;i<smokeCount;i++)smoke.push(makeSmoke());
+  }
+
+  function drawCube(c,time){
+    const s=c.size*c.z;
+    const angle=c.angle;
+    const tilt=Math.sin(time*.00025+c.phase)*.35;
+    const cos=Math.cos(angle),sin=Math.sin(angle);
+
+    const vertices=[
+      [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+      [-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]
+    ];
+
+    const projected=vertices.map(([x,y,z])=>{
+      const rx=x*cos-z*sin;
+      const rz=x*sin+z*cos;
+      const py=y*Math.cos(tilt)-rz*Math.sin(tilt);
+      return [c.x+rx*s*.55,c.y+py*s*.55];
+    });
+
+    const edges=[
+      [0,1],[1,2],[2,3],[3,0],
+      [4,5],[5,6],[6,7],[7,4],
+      [0,4],[1,5],[2,6],[3,7]
+    ];
+
+    ctx.save();
+    ctx.lineWidth=1;
+    ctx.strokeStyle=`rgba(174,145,255,${c.opacity})`;
+    ctx.shadowColor="rgba(135,100,255,.28)";
+    ctx.shadowBlur=12;
+
+    edges.forEach(([a,b])=>{
+      ctx.beginPath();
+      ctx.moveTo(...projected[a]);
+      ctx.lineTo(...projected[b]);
+      ctx.stroke();
+    });
+
+    ctx.restore();
+
+    return {x:c.x,y:c.y,r:s*1.2};
+  }
+
+  function drawSmoke(time,centers,dt){
+    smoke.forEach(p=>{
+      p.phase+=dt*.00025;
+      p.vx+=Math.sin(p.phase)*.0008;
+      p.vy-=.0003;
+
+      let forceX=0,forceY=0;
+
+      centers.forEach(c=>{
+        const dx=p.x-c.x;
+        const dy=p.y-c.y;
+        const dist=Math.sqrt(dx*dx+dy*dy)+.01;
+        const influence=c.r*2.5;
+
+        if(dist<influence){
+          const strength=(1-dist/influence)*.045;
+          forceX+=(dx/dist)*strength;
+          forceY+=(dy/dist)*strength;
+          const swirl=strength*.55;
+          forceX+=(-dy/dist)*swirl;
+          forceY+=(dx/dist)*swirl;
+        }
+      });
+
+      p.vx+=forceX;
+      p.vy+=forceY;
+
+      p.vx*=.993;
+      p.vy*=.993;
+
+      p.x+=p.vx*dt;
+      p.y+=p.vy*dt;
+
+      if(p.x<-15)p.x=width+15;
+      if(p.x>width+15)p.x=-15;
+      if(p.y<-15)p.y=height+15;
+      if(p.y>height+15)p.y=-15;
+
+      const pulse=.65+.35*Math.sin(time*.0005+p.phase);
+      ctx.beginPath();
+      ctx.fillStyle=`rgba(160,135,220,${p.alpha*pulse})`;
+      ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+      ctx.fill();
+    });
+  }
+
+  function render(time){
+    if(paused){
+      requestAnimationFrame(render);
+      return;
+    }
+
+    const dt=Math.min(time-lastTime||16,32);
+    lastTime=time;
+
+    ctx.clearRect(0,0,width,height);
+
+    /* Subtle smoke haze */
+    const haze=ctx.createRadialGradient(
+      width*.5,height*.5,10,
+      width*.5,height*.5,Math.max(width,height)*.7
+    );
+    haze.addColorStop(0,"rgba(95,65,160,.035)");
+    haze.addColorStop(1,"rgba(8,8,13,0)");
+    ctx.fillStyle=haze;
+    ctx.fillRect(0,0,width,height);
+
+    const centers=[];
+
+    cubes.forEach(c=>{
+      c.angle+=c.speed*dt;
+      c.y+=Math.sin(time*.0003+c.phase)*c.drift*dt*.015;
+      c.x+=Math.cos(time*.0002+c.phase)*c.drift*dt*.012;
+
+      if(c.x<-70)c.x=width+70;
+      if(c.x>width+70)c.x=-70;
+      if(c.y<-70)c.y=height+70;
+      if(c.y>height+70)c.y=-70;
+
+      centers.push(drawCube(c,time));
+    });
+
+    drawSmoke(time,centers,dt);
+    requestAnimationFrame(render);
+  }
+
+  document.addEventListener("visibilitychange",()=>{
+    paused=document.hidden;
+  });
+
+  window.addEventListener("resize",resize,{passive:true});
+
+  init();
+
+  if(!reducedMotion){
+    requestAnimationFrame(render);
+  }else{
+    ctx.clearRect(0,0,width,height);
+    cubes.forEach(c=>drawCube(c,0));
+  }
+})();
+</script>
+
+</body>
+</html>
