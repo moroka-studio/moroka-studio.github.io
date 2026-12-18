@@ -13,7 +13,6 @@
 :root {
   --bg:#08080d;
   --panel:rgba(20,19,30,.76);
-  --panel2:#15141e;
   --text:#f5f3fc;
   --muted:#a09cad;
   --purple:#a287ff;
@@ -33,8 +32,6 @@ a{color:inherit;text-decoration:none}
 button{font:inherit}
 .container{width:min(1120px,90%);margin:auto}
 
-/* ANIMATED BACKGROUND */
-
 #world{
   position:fixed;
   inset:0;
@@ -53,8 +50,6 @@ button{font:inherit}
     radial-gradient(ellipse at 85% 65%,rgba(85,60,150,.10),transparent 40%),
     linear-gradient(180deg,rgba(8,8,13,.25),rgba(8,8,13,.65));
 }
-
-/* HEADER */
 
 header{
   position:fixed;
@@ -107,8 +102,6 @@ header{
   transition:.25s;
 }
 .lang button.active{background:var(--purple2);color:white}
-
-/* HERO */
 
 main{transition:opacity .25s,transform .25s}
 main.lang-switching{opacity:0;transform:translateY(5px)}
@@ -184,8 +177,6 @@ main.lang-switching{opacity:0;transform:translateY(5px)}
   letter-spacing:1.5px;
 }
 
-/* GENERAL SECTIONS */
-
 section{padding:105px 0;scroll-margin-top:75px}
 .section-title{
   font-size:clamp(30px,5vw,48px);
@@ -204,8 +195,6 @@ section{padding:105px 0;scroll-margin-top:75px}
   border-bottom:1px solid var(--border);
   backdrop-filter:blur(5px);
 }
-
-/* PROJECTS */
 
 .project-grid{
   display:grid;
@@ -249,8 +238,6 @@ section{padding:105px 0;scroll-margin-top:75px}
   font-weight:800;
 }
 
-/* ABOUT */
-
 .about-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -276,8 +263,6 @@ section{padding:105px 0;scroll-margin-top:75px}
 .value h4{font-size:12px;margin-bottom:8px}
 .value p{font-size:10px;color:var(--muted);line-height:1.8}
 
-/* FACTS */
-
 .facts-grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
@@ -300,8 +285,6 @@ section{padding:105px 0;scroll-margin-top:75px}
 }
 .fact span{display:block;font-size:11px;font-weight:700}
 .fact p{color:var(--muted);font-size:10px;line-height:1.8;margin-top:9px}
-
-/* DIRECTIONS */
 
 .directions-grid{
   display:grid;
@@ -329,8 +312,6 @@ section{padding:105px 0;scroll-margin-top:75px}
 }
 .direction h3{font-size:15px;margin-bottom:11px}
 .direction p{color:var(--muted);font-size:11px;line-height:1.9}
-
-/* STORY */
 
 .story-intro{
   max-width:790px;
@@ -388,8 +369,6 @@ section{padding:105px 0;scroll-margin-top:75px}
 .story-highlight h3{font-size:19px;margin-bottom:12px}
 .story-highlight p{font-size:12px;color:var(--muted);line-height:2}
 
-/* TIMELINE */
-
 .timeline{position:relative;max-width:800px;margin:45px auto 0}
 .timeline::before{
   content:"";
@@ -411,8 +390,6 @@ section{padding:105px 0;scroll-margin-top:75px}
 .timeline-item h3{font-size:17px;margin-bottom:8px}
 .timeline-item p{color:var(--muted);font-size:12px;line-height:1.9;max-width:650px}
 
-/* PHILOSOPHY */
-
 .quote{
   border-left:2px solid var(--purple);
   padding:12px 0 12px 30px;
@@ -433,8 +410,6 @@ section{padding:105px 0;scroll-margin-top:75px}
   letter-spacing:2px;
   font-weight:800;
 }
-
-/* ARCHIVE */
 
 .archive-grid{
   display:grid;
@@ -463,8 +438,6 @@ section{padding:105px 0;scroll-margin-top:75px}
   line-height:1.9;
 }
 
-/* CONTACT */
-
 .social-grid{
   display:grid;
   grid-template-columns:repeat(5,1fr);
@@ -488,14 +461,15 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
 .footer-logo{font-weight:800;font-size:13px;letter-spacing:2px}
 .footer-copy{color:#777583;font-size:10px}
 
-/* ANIMATIONS */
-
+/* FIX: TEXT IS ALWAYS VISIBLE */
 .reveal{
-  opacity:0;
-  transform:translateY(25px);
-  transition:opacity .7s ease,transform .7s ease;
+  opacity:1;
+  transform:none;
 }
-.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
 
 @media(max-width:850px){
   .nav-links{gap:13px}
@@ -532,7 +506,6 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
 </head>
 
 <body>
-
 <canvas id="world" aria-hidden="true"></canvas>
 <div class="background-glow"></div>
 
@@ -564,10 +537,7 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
       <span class="gradient" data-i18n="hero1">Идеи становятся</span><br>
       <span class="gradient" data-i18n="hero2">реальностью.</span>
     </h1>
-    <p class="hero-description" data-i18n="heroDesc">
-      Мы создаём цифровые продукты, разрабатываем игры и приложения.
-      Каждая большая история начинается с маленькой идеи.
-    </p>
+    <p class="hero-description" data-i18n="heroDesc">Мы создаём цифровые продукты, разрабатываем игры и приложения. Каждая большая история начинается с маленькой идеи.</p>
     <div class="hero-buttons">
       <a href="#projects" class="btn btn-primary" data-i18n="heroBtn">Наши проекты →</a>
       <a href="#story" class="btn btn-secondary" data-i18n="storyBtn">Наша история</a>
@@ -584,10 +554,7 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
   <div class="container">
     <div class="section-label">OUR WORK</div>
     <h2 class="section-title" data-i18n="projectsTitle">Наши проекты</h2>
-    <p class="section-description" data-i18n="projectsDesc">
-      Пять проектов, пять разных идей и множество возможностей для развития.
-    </p>
-
+    <p class="section-description" data-i18n="projectsDesc">Пять проектов, пять разных идей и множество возможностей для развития.</p>
     <div class="project-grid">
       <article class="project-card reveal">
         <div class="project-top"><span class="project-number">PROJECT 01</span><span class="status" data-i18n="ready">Готов</span></div>
@@ -595,28 +562,24 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
         <p data-i18n="autoDesc">Экономическая игра о покупке, продаже и развитии автомобильного бизнеса.</p>
         <div class="project-type">GAME DEVELOPMENT</div>
       </article>
-
       <article class="project-card reveal">
         <div class="project-top"><span class="project-number">PROJECT 02</span><span class="status" data-i18n="ready">Готов</span></div>
         <h3>Vidoxny</h3>
         <p data-i18n="vidDesc">Веб-приложение с дневником, статистикой, достижениями и инструментами поддержки.</p>
         <div class="project-type">APPLICATION DEVELOPMENT</div>
       </article>
-
       <article class="project-card reveal">
         <div class="project-top"><span class="project-number">PROJECT 03</span><span class="status developing" data-i18n="dev">В разработке</span></div>
         <h3>Aerox AI</h3>
         <p data-i18n="aeroxDesc">Экспериментальный ИИ-проект для анализа игрового процесса Geometry Dash.</p>
         <div class="project-type">AI TECHNOLOGY</div>
       </article>
-
       <article class="project-card reveal">
         <div class="project-top"><span class="project-number">PROJECT 04</span><span class="status developing" data-i18n="dev">В разработке</span></div>
         <h3>MINI DRIFT</h3>
         <p data-i18n="miniDesc">Компактная гоночная игра с видом сверху, автомобилями и дрифтом.</p>
         <div class="project-type">GAME DEVELOPMENT</div>
       </article>
-
       <article class="project-card reveal">
         <div class="project-top"><span class="project-number">PROJECT 05</span><span class="status planned" data-i18n="planned">Планируется</span></div>
         <h3>MARK II DRIFT</h3>
@@ -631,14 +594,12 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
   <div class="container">
     <div class="section-label">WHO WE ARE</div>
     <h2 class="section-title" data-i18n="aboutTitle">О студии</h2>
-
     <div class="about-grid">
       <div class="about-text reveal">
         <p data-i18n="about1">MOROKA STUDIO — независимая цифровая студия, которая занимается разработкой игр, приложений и веб-проектов.</p>
         <p data-i18n="about2">Мы объединяем идеи, дизайн, технологии и эксперименты, чтобы создавать собственные цифровые продукты.</p>
         <p data-i18n="about3">Наша цель — постоянно учиться, совершенствовать проекты и постепенно создавать портфолио продуктов, которыми можно гордиться.</p>
       </div>
-
       <div class="values reveal">
         <div class="value"><div class="value-icon">✦</div><h4 data-i18n="v1">Креативность</h4><p data-i18n="vd1">Новые идеи и нестандартные решения.</p></div>
         <div class="value"><div class="value-icon">◈</div><h4 data-i18n="v2">Технологии</h4><p data-i18n="vd2">Изучение современных инструментов.</p></div>
@@ -654,7 +615,6 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
     <div class="section-label">STUDIO FACTS</div>
     <h2 class="section-title" data-i18n="factsTitle">MOROKA в цифрах</h2>
     <p class="section-description" data-i18n="factsDesc">Несколько фактов о нашей студии.</p>
-
     <div class="facts-grid">
       <div class="fact reveal"><strong>05</strong><span data-i18n="fact1Title">Проектов</span><p data-i18n="fact1Desc">Пять проектов в портфолио студии.</p></div>
       <div class="fact reveal"><strong>03</strong><span data-i18n="fact2Title">Направления</span><p data-i18n="fact2Desc">Игры, приложения и технологии.</p></div>
@@ -669,28 +629,13 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
     <div class="section-label">WHAT WE DO</div>
     <h2 class="section-title" data-i18n="directionsTitle">Направления разработки</h2>
     <p class="section-description" data-i18n="directionsDesc">Три направления, объединённые одной целью — создавать цифровые продукты.</p>
-
     <div class="directions-grid">
-      <div class="direction reveal">
-        <div class="direction-icon">◈</div>
-        <h3>Game Development</h3>
-        <p data-i18n="direction1">Разработка игр, игровых механик, виртуальных миров и интерактивных проектов.</p>
-      </div>
-      <div class="direction reveal">
-        <div class="direction-icon">▣</div>
-        <h3>App Development</h3>
-        <p data-i18n="direction2">Создание приложений, веб-сервисов и полезных цифровых инструментов.</p>
-      </div>
-      <div class="direction reveal">
-        <div class="direction-icon">✧</div>
-        <h3>AI & Technology</h3>
-        <p data-i18n="direction3">Изучение искусственного интеллекта, автоматизации и новых технологий.</p>
-      </div>
+      <div class="direction reveal"><div class="direction-icon">◈</div><h3>Game Development</h3><p data-i18n="direction1">Разработка игр, игровых механик, виртуальных миров и интерактивных проектов.</p></div>
+      <div class="direction reveal"><div class="direction-icon">▣</div><h3>App Development</h3><p data-i18n="direction2">Создание приложений, веб-сервисов и полезных цифровых инструментов.</p></div>
+      <div class="direction reveal"><div class="direction-icon">✧</div><h3>AI & Technology</h3><p data-i18n="direction3">Изучение искусственного интеллекта, автоматизации и новых технологий.</p></div>
     </div>
   </div>
 </section>
-
-<!-- EXTENDED STUDIO STORY -->
 
 <section class="section-dark" id="story">
   <div class="container">
@@ -771,44 +716,13 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
     <div class="section-label">OUR TIMELINE</div>
     <h2 class="section-title" data-i18n="timelineTitle">Ключевые даты</h2>
     <p class="section-description" data-i18n="timelineDesc">Краткая хронология основных этапов развития.</p>
-
     <div class="timeline">
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">30.11.2026</div>
-        <h3>AutoCrypto Empire</h3>
-        <p data-i18n="t1">Первая большая идея, ставшая началом пути.</p>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">01.12.2026</div>
-        <h3>Vidoxny</h3>
-        <p data-i18n="t2">Начало работы над полезным веб-приложением.</p>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">07.12.2026</div>
-        <h3>Aerox AI</h3>
-        <p data-i18n="t3">Эксперименты с компьютерным зрением и YOLO.</p>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">18.12.2026</div>
-        <h3>MINI DRIFT / MARK II DRIFT</h3>
-        <p data-i18n="t4">Развитие игровых концепций.</p>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date">19.12.2026</div>
-        <h3>MOROKA STUDIO</h3>
-        <p data-i18n="t5">Формирование бренда и собственной площадки.</p>
-      </div>
-      <div class="timeline-item reveal">
-        <div class="timeline-dot"></div>
-        <div class="timeline-date" data-i18n="futureDate">БУДУЩЕЕ</div>
-        <h3 data-i18n="futureTitle">Следующая глава</h3>
-        <p data-i18n="futureDesc">Новые проекты, развитие продуктов и расширение портфолио.</p>
-      </div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-date">30.11.2026</div><h3>AutoCrypto Empire</h3><p data-i18n="t1">Первая большая идея, ставшая началом пути.</p></div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-date">01.12.2026</div><h3>Vidoxny</h3><p data-i18n="t2">Начало работы над полезным веб-приложением.</p></div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-date">07.12.2026</div><h3>Aerox AI</h3><p data-i18n="t3">Эксперименты с компьютерным зрением и YOLO.</p></div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-date">18.12.2026</div><h3>MINI DRIFT / MARK II DRIFT</h3><p data-i18n="t4">Развитие игровых концепций.</p></div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-date">19.12.2026</div><h3>MOROKA STUDIO</h3><p data-i18n="t5">Формирование бренда и собственной площадки.</p></div>
+      <div class="timeline-item reveal"><div class="timeline-dot"></div><div class="timeline-date" data-i18n="futureDate">БУДУЩЕЕ</div><h3 data-i18n="futureTitle">Следующая глава</h3><p data-i18n="futureDesc">Новые проекты, развитие продуктов и расширение портфолио.</p></div>
     </div>
   </div>
 </section>
@@ -829,33 +743,13 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
     <div class="section-label">DEVELOPMENT ARCHIVE</div>
     <h2 class="section-title" data-i18n="archiveTitle">Архив разработки</h2>
     <p class="section-description" data-i18n="archiveDesc">Место, где постепенно будет собираться история создания наших продуктов.</p>
-
     <div class="archive-grid">
-      <div class="archive-card reveal">
-        <div class="archive-number">ARCHIVE 01</div>
-        <h3>AutoCrypto Empire</h3>
-        <p data-i18n="archive1">Первая большая идея, с которой начался путь к созданию студии.</p>
-      </div>
-      <div class="archive-card reveal">
-        <div class="archive-number">ARCHIVE 02</div>
-        <h3>Vidoxny</h3>
-        <p data-i18n="archive2">История создания веб-приложения, его функций и интерфейса.</p>
-      </div>
-      <div class="archive-card reveal">
-        <div class="archive-number">ARCHIVE 03</div>
-        <h3>Aerox AI</h3>
-        <p data-i18n="archive3">Эксперименты с компьютерным зрением и моделями обнаружения объектов.</p>
-      </div>
-      <div class="archive-card reveal">
-        <div class="archive-number">ARCHIVE 04</div>
-        <h3>MINI DRIFT / MARK II DRIFT</h3>
-        <p data-i18n="archive4">Игровые концепции, механики и визуальные решения.</p>
-      </div>
+      <div class="archive-card reveal"><div class="archive-number">ARCHIVE 01</div><h3>AutoCrypto Empire</h3><p data-i18n="archive1">Первая большая идея, с которой начался путь к созданию студии.</p></div>
+      <div class="archive-card reveal"><div class="archive-number">ARCHIVE 02</div><h3>Vidoxny</h3><p data-i18n="archive2">История создания веб-приложения, его функций и интерфейса.</p></div>
+      <div class="archive-card reveal"><div class="archive-number">ARCHIVE 03</div><h3>Aerox AI</h3><p data-i18n="archive3">Эксперименты с компьютерным зрением и моделями обнаружения объектов.</p></div>
+      <div class="archive-card reveal"><div class="archive-number">ARCHIVE 04</div><h3>MINI DRIFT / MARK II DRIFT</h3><p data-i18n="archive4">Игровые концепции, механики и визуальные решения.</p></div>
     </div>
-
-    <div class="archive-note reveal" data-i18n="archiveNote">
-      В будущем здесь появятся реальные скриншоты, ранние версии, концепции и материалы разработки.
-    </div>
+    <div class="archive-note reveal" data-i18n="archiveNote">В будущем здесь появятся реальные скриншоты, ранние версии, концепции и материалы разработки.</div>
   </div>
 </section>
 
@@ -864,7 +758,6 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
     <div class="section-label">FIND US ONLINE</div>
     <h2 class="section-title" data-i18n="contactTitle">Мы в сети</h2>
     <p class="section-description" data-i18n="contactDesc">Следите за развитием MOROKA STUDIO и нашими проектами.</p>
-
     <div class="social-grid reveal">
       <a class="social" href="https://vk.ru/marokastudio" target="_blank" rel="noopener noreferrer"><strong>VK</strong><span>VKontakte</span></a>
       <a class="social" href="https://youtube.com/@morokastudio" target="_blank" rel="noopener noreferrer"><strong>YouTube</strong><span>Video platform</span></a>
@@ -885,8 +778,6 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
 </footer>
 
 <script>
-/* LANGUAGE */
-
 const translations={
 ru:{
 navHome:"Главная",navProjects:"Проекты",navAbout:"О студии",navStory:"Наша история",navContact:"Контакты",
@@ -1037,47 +928,37 @@ archive4:"Game concepts, mechanics and visual decisions.",
 archiveNote:"Real screenshots, early versions, concepts and development materials will be added here in the future.",
 contactTitle:"Find us online",contactDesc:"Follow the development of MOROKA STUDIO and our projects.",
 rights:"All rights reserved."
+}
 };
 
 let currentLanguage="ru";
 let switching=false;
 
 function setLanguage(lang){
-  if(lang===currentLanguage||switching)return;
+  if(!translations[lang]||lang===currentLanguage||switching)return;
+
   switching=true;
   const main=document.getElementById("mainContent");
   main.classList.add("lang-switching");
 
   setTimeout(()=>{
     document.documentElement.lang=lang;
+
     document.querySelectorAll("[data-i18n]").forEach(el=>{
       const key=el.dataset.i18n;
       if(translations[lang][key]!==undefined){
         el.textContent=translations[lang][key];
       }
     });
+
     document.getElementById("ruBtn").classList.toggle("active",lang==="ru");
     document.getElementById("enBtn").classList.toggle("active",lang==="en");
+
     currentLanguage=lang;
-    requestAnimationFrame(()=>{
-      main.classList.remove("lang-switching");
-      setTimeout(()=>switching=false,300);
-    });
+    main.classList.remove("lang-switching");
+    switching=false;
   },250);
 }
-
-/* REVEAL ANIMATIONS */
-
-const revealObserver=new IntersectionObserver(entries=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-},{threshold:.12});
-
-document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
 
 document.getElementById("year").textContent=new Date().getFullYear();
 
@@ -1085,6 +966,8 @@ document.getElementById("year").textContent=new Date().getFullYear();
 
 (function(){
   const canvas=document.getElementById("world");
+  if(!canvas)return;
+
   const ctx=canvas.getContext("2d",{alpha:true});
   if(!ctx)return;
 
@@ -1104,10 +987,12 @@ document.getElementById("year").textContent=new Date().getFullYear();
     width=window.innerWidth;
     height=window.innerHeight;
     dpr=Math.min(window.devicePixelRatio||1,1.5);
+
     canvas.width=Math.floor(width*dpr);
     canvas.height=Math.floor(height*dpr);
     canvas.style.width=width+"px";
     canvas.style.height=height+"px";
+
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
 
@@ -1181,7 +1066,6 @@ document.getElementById("year").textContent=new Date().getFullYear();
     });
 
     ctx.restore();
-
     return {x:c.x,y:c.y,r:s*1.2};
   }
 
@@ -1211,10 +1095,8 @@ document.getElementById("year").textContent=new Date().getFullYear();
 
       p.vx+=forceX;
       p.vy+=forceY;
-
       p.vx*=.993;
       p.vy*=.993;
-
       p.x+=p.vx*dt;
       p.y+=p.vy*dt;
 
@@ -1242,7 +1124,6 @@ document.getElementById("year").textContent=new Date().getFullYear();
 
     ctx.clearRect(0,0,width,height);
 
-    /* Subtle smoke haze */
     const haze=ctx.createRadialGradient(
       width*.5,height*.5,10,
       width*.5,height*.5,Math.max(width,height)*.7
