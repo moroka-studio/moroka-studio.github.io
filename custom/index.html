@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08080d">
+<meta name="description" content="MOROKA CUSTOM — оформление Android-смартфона. Обои, иконки и виджеты.">
+<title>MOROKA CUSTOM</title>
+<style>
+:root{color-scheme:dark;--bg:#08080d;--panel:#12121b;--panel2:#191925;--line:#29293a;--text:#f4f1ff;--muted:#9995aa;--purple:#9b6cff;--pink:#d46cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#30204d 0,transparent 42%),var(--bg);color:var(--text);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding-bottom:94px}
+button{font:inherit;color:inherit;border:0;cursor:pointer} .app{max-width:680px;margin:auto;padding:20px 16px 30px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 0 24px}.brand{font-weight:900;letter-spacing:2.5px;font-size:17px}.brand span{color:var(--purple)}.avatar{width:38px;height:38px;border-radius:14px;background:#211a31;border:1px solid #49346b;display:grid;place-items:center;color:#c9aaff;font-weight:800}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#b99aff;font-weight:800}.hero h1{font-size:34px;line-height:1.06;margin:9px 0}.hero p{color:var(--muted);line-height:1.5;margin:10px 0 18px}.hero-card{border:1px solid #42305d;border-radius:25px;padding:20px;background:linear-gradient(135deg,#211630,#11111a 65%);position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#8b4dff33;filter:blur(34px);right:-60px;top:-60px}.hero-card>*{position:relative;z-index:1}
+.btn{padding:12px 16px;border-radius:14px;background:linear-gradient(100deg,#8b5cf6,#bd65e9);font-weight:800;color:white;box-shadow:0 8px 24px #8b5cf633}.btn.secondary{background:#252235;box-shadow:none;border:1px solid var(--line);color:#e6dcff}.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 13px}.section-head h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wall{border:1px solid var(--line);background:var(--panel);border-radius:19px;padding:8px;overflow:hidden}.preview{height:180px;border-radius:13px;position:relative;overflow:hidden}.wall-info{display:flex;justify-content:space-between;align-items:center;padding:10px 3px 3px}.wall-info strong{font-size:13px}.wall-info small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.heart{background:#242333;border-radius:11px;width:34px;height:34px;font-size:17px}.heart.active{color:#ff75bb}.tag{position:absolute;left:9px;bottom:9px;background:#09090dcc;border:1px solid #ffffff24;border-radius:8px;padding:5px 8px;font-size:10px;backdrop-filter:blur(10px)}
+.p1{background:radial-gradient(circle at 50% 24%,#ffb0e9 0,#9d49c9 18%,transparent 45%),linear-gradient(155deg,#130d2b,#080812 65%)}.p2{background:radial-gradient(ellipse at 60% 70%,#00c7bd 0,transparent 35%),linear-gradient(145deg,#081d28,#05070e 70%)}.p3{background:radial-gradient(circle at 40% 30%,#ff8c48 0,transparent 35%),linear-gradient(145deg,#331321,#090810 75%)}.p4{background:radial-gradient(ellipse at 70% 30%,#8b74ff 0,transparent 40%),linear-gradient(145deg,#17123b,#05050b 75%)}.p5{background:radial-gradient(circle at 50% 50%,#ff397d 0,transparent 32%),linear-gradient(145deg,#230c28,#080810 75%)}.p6{background:radial-gradient(ellipse at 40% 65%,#79a9ff 0,transparent 38%),linear-gradient(145deg,#101d3b,#05070d 75%)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom));background:#0c0b12ed;border-top:1px solid #292638;backdrop-filter:blur(18px);display:flex;justify-content:space-around}.tab{background:transparent;color:#777286;display:grid;gap:4px;justify-items:center;font-size:10px;min-width:54px}.tab b{font-size:19px;font-weight:500}.tab.active{color:#c6a8ff}.screen{display:none}.screen.active{display:block}.icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.app-icon{aspect-ratio:1;border-radius:19px;display:grid;place-items:center;font-size:25px;background:linear-gradient(145deg,#2c2143,#14121f);border:1px solid #46345f}.icon-label{text-align:center;color:var(--muted);font-size:10px;margin-top:6px}.widget{border-radius:20px;padding:17px;background:linear-gradient(135deg,#282044,#11111a);border:1px solid #48346a}.clock{font-size:42px;font-weight:800;letter-spacing:-2px}.widget small{color:#c1afd9}.input{background:#0b0b12;border:1px solid var(--line);padding:12px;border-radius:12px;color:white;width:100%}.notice{font-size:12px;color:var(--muted);line-height:1.5}.empty{padding:28px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:18px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.preview{height:220px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand">MOROKA<span>.</span> CUSTOM</div><div class="avatar">M</div></header>
+<section id="home" class="screen active">
+ <div class="hero-card hero"><div class="eyebrow">ANDROID PERSONALIZATION</div><h1>Твой телефон.<br>Твои правила.</h1><p>Собери собственный стиль: AMOLED-обои, иконки и виджеты в одном месте.</p><button class="btn" onclick="show('wallpapers')">Выбрать обои <span>↗</span></button></div>
+ <div class="section-head"><h2>Быстрый доступ</h2><span class="muted">MOROKA LAB</span></div>
+ <div class="grid">
+  <button class="panel" onclick="show('wallpapers')" style="text-align:left;margin:0"><div style="font-size:25px">▧</div><b>Обои</b><div class="muted">Коллекция AMOLED</div></button>
+  <button class="panel" onclick="show('icons')" style="text-align:left;margin:0"><div style="font-size:25px">◈</div><b>Иконки</b><div class="muted">Наборы оформления</div></button>
+  <button class="panel" onclick="show('widgets')" style="text-align:left;margin:0"><div style="font-size:25px">▦</div><b>Виджеты</b><div class="muted">Макеты и часы</div></button>
+  <button class="panel" onclick="show('setup')" style="text-align:left;margin:0"><div style="font-size:25px">✦</div><b>Мой стиль</b><div class="muted">Сохранённое</div></button>
+ </div>
+ <div class="section-head"><h2>Популярное сейчас</h2><button class="muted" onclick="show('wallpapers')">Все обои →</button></div>
+ <div class="grid" id="featured"></div>
+</section>
+<section id="wallpapers" class="screen">
+ <div class="eyebrow">COLLECTION 01</div><h1>Обои</h1><p class="muted">Тёмные градиенты и яркие акценты. Выбери понравившийся вариант и сохрани изображение.</p>
+ <div class="grid" id="wallGrid"></div>
+ <div class="panel"><b>Свой градиент</b><p class="notice">Создай простой AMOLED-фон с выбранными цветами.</p><div class="row"><input class="input" id="colorA" type="color" value="#8b5cf6" aria-label="Первый цвет"><input class="input" id="colorB" type="color" value="#080812" aria-label="Второй цвет"></div><button class="btn" style="margin-top:12px;width:100%" onclick="makeCustom()">Создать и скачать</button></div>
+</section>
+<section id="icons" class="screen">
+ <div class="eyebrow">COLLECTION 02</div><h1>Иконки</h1><p class="muted">Примеры оформления. Сохраняй понравившийся стиль как идею для своего Android-рабочего стола.</p>
+ <div class="panel"><div class="row"><b>Violet Minimal</b><span class="muted">12 иконок</span></div><div class="icon-grid" style="margin-top:16px" id="iconsA"></div></div>
+ <div class="panel"><div class="row"><b>Midnight Neon</b><span class="muted">12 иконок</span></div><div class="icon-grid" style="margin-top:16px" id="iconsB"></div></div>
+ <p class="notice">Это визуальные наборы-примеры. Веб-сайт не может автоматически заменить системные значки Android. Для установки понадобятся функции лаунчера или ручная настройка.</p>
+</section>
+<section id="widgets" class="screen">
+ <div class="eyebrow">COLLECTION 03</div><h1>Виджеты</h1><p class="muted">Настрой внешний вид часов и карточек для своего рабочего стола.</p>
+ <div class="widget"><small id="widgetDate">СЕГОДНЯ</small><div class="clock" id="clock">23:30</div><small>MOROKA • MIDNIGHT</small></div>
+ <div class="panel"><b>Текст под часами</b><input class="input" id="widgetText" maxlength="32" value="MOROKA • MIDNIGHT" style="margin-top:10px"><button class="btn" style="width:100%;margin-top:10px" onclick="saveWidget()">Сохранить виджет</button><p class="notice">Сохранённый макет останется в приложении. Для размещения на домашнем экране Android потребуется отдельный виджет или совместимый лаунчер.</p></div>
+</section>
+<section id="setup" class="screen">
+ <div class="eyebrow">YOUR SPACE</div><h1>Мой стиль</h1><p class="muted">Твои избранные обои и настройки.</p>
+ <div class="panel"><div class="row"><b>Избранные обои</b><span class="muted" id="favCount">0</span></div><div id="favorites" class="grid" style="margin-top:12px"></div></div>
+ <div class="panel"><b>Мои настройки</b><p class="notice">Текст виджета: <span id="savedWidget">MOROKA • MIDNIGHT</span></p><button class="btn secondary" onclick="clearData()">Сбросить данные приложения</button></div>
+</section>
+</div>
+<nav class="tabs">
+ <button class="tab active" data-tab="home" onclick="show('home')"><b>⌂</b>Главная</button>
+ <button class="tab" data-tab="wallpapers" onclick="show('wallpapers')"><b>▧</b>Обои</button>
+ <button class="tab" data-tab="icons" onclick="show('icons')"><b>◈</b>Иконки</button>
+ <button class="tab" data-tab="widgets" onclick="show('widgets')"><b>▦</b>Виджеты</button>
+ <button class="tab" data-tab="setup" onclick="show('setup')"><b>✦</b>Моё</button>
+</nav>
+<script>
+const walls=[['Violet Bloom','p1'],['Deep Ocean','p2'],['Solar Flare','p3'],['Purple Haze','p4'],['Neon Pulse','p5'],['Blue Void','p6']];
+let fav=JSON.parse(localStorage.getItem('mc_fav')||'[]');
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='setup')renderFav();window.scrollTo({top:0,behavior:'smooth'})}
+function card(w){let i=walls.indexOf(w),on=fav.includes(i);return '<article class="wall"><div class="preview '+w[1]+'"><span class="tag">AMOLED • 9:16</span></div><div class="wall-info"><div><strong>'+w[0]+'</strong><small>Dark collection</small></div><button class="heart '+(on?'active':'')+'" aria-label="В избранное" onclick="toggleFav('+i+')">'+(on?'♥':'♡')+'</button></div><button class="btn secondary" style="width:100%;padding:9px;margin-top:5px" onclick="downloadWall('+i+')">Скачать обои</button></article>'}
+function renderWalls(){document.getElementById('wallGrid').innerHTML=walls.map(card).join('');document.getElementById('featured').innerHTML=walls.slice(0,2).map(card).join('')}
+function toggleFav(i){fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];localStorage.setItem('mc_fav',JSON.stringify(fav));renderWalls();renderFav()}
+function renderFav(){document.getElementById('favCount').textContent=fav.length+' шт.';document.getElementById('favorites').innerHTML=fav.length?fav.map(i=>card(walls[i])).join(''):'<div class="empty" style="grid-column:1/-1">Пока ничего нет. Добавь обои в избранное.</div>';document.getElementById('savedWidget').textContent=localStorage.getItem('mc_widget')||'MOROKA • MIDNIGHT'}
+function downloadWall(i){let a=['#d99aff','#13b9b4','#ff8c48','#8b74ff','#ff397d','#79a9ff'][i];makeImage(a,'#07070d',walls[i][0])}
+function makeCustom(){makeImage(document.getElementById('colorA').value,document.getElementById('colorB').value,'MOROKA CUSTOM')}
+function makeImage(a,b,name){let c=document.createElement('canvas');c.width=1080;c.height=2400;let x=c.getContext('2d');let g=x.createLinearGradient(0,0,900,2200);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,c.width,c.height);let r=x.createRadialGradient(540,750,20,540,750,850);r.addColorStop(0,a+'aa');r.addColorStop(1,'transparent');x.fillStyle=r;x.fillRect(0,0,c.width,c.height);let blob=x.createRadialGradient(750,1700,10,750,1700,700);blob.addColorStop(0,a+'66');blob.addColorStop(1,'transparent');x.fillStyle=blob;x.fillRect(0,0,c.width,c.height);let link=document.createElement('a');link.download='moroka-'+name.toLowerCase().replace(/\s+/g,'-')+'.png';link.href=c.toDataURL('image/png');link.click()}
+const glyphs=['⌂','◉','✉','♫','▣','◎','⚙','◈','☾','✦','▤','⌕'];function iconSet(id,cls){document.getElementById(id).innerHTML=glyphs.map((g,i)=>'<div><div class="app-icon" style="background:linear-gradient(145deg,'+(cls==='a'?'#392451,#171020':'#17313b,#10131d')+')">'+g+'</div><div class="icon-label">'+['Home','Photos','Mail','Music','Files','Camera','Settings','Store','Night','Glow','Notes','Search'][i]+'</div></div>').join('')}
+function tick(){let d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});document.getElementById('widgetDate').textContent=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).toUpperCase()}
+function saveWidget(){localStorage.setItem('mc_widget',document.getElementById('widgetText').value);document.querySelector('.widget small:last-child').textContent=document.getElementById('widgetText').value;renderFav()}
+function clearData(){if(confirm('Удалить избранное и настройки MOROKA CUSTOM?')){localStorage.removeItem('mc_fav');localStorage.removeItem('mc_widget');fav=[];renderWalls();renderFav();document.getElementById('widgetText').value='MOROKA • MIDNIGHT';document.querySelector('.widget small:last-child').textContent='MOROKA • MIDNIGHT'}}
+renderWalls();iconSet('iconsA','a');iconSet('iconsB','b');document.getElementById('widgetText').value=localStorage.getItem('mc_widget')||'MOROKA • MIDNIGHT';document.querySelector('.widget small:last-child').textContent=document.getElementById('widgetText').value;tick();setInterval(tick,15000);renderFav();
+</script>
+</body>
+</html>
