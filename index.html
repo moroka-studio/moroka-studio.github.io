@@ -226,6 +226,8 @@ section{padding:105px 0;scroll-margin-top:75px}
   transition:.3s;
   backdrop-filter:blur(10px);
 }
+.project-card-link{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.project-card-link:focus-visible{outline:2px solid var(--purple);outline-offset:4px}
 .project-card:hover{
   transform:translateY(-5px);
   border-color:rgba(162,135,255,.55);
@@ -587,7 +589,7 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
       <a href="#story" class="btn btn-secondary" data-i18n="storyBtn">Наша история</a>
     </div>
     <div class="hero-bottom">
-      <div class="hero-stat"><strong>05</strong><small data-i18n="stat1">ПРОЕКТОВ</small></div>
+      <div class="hero-stat"><strong>06</strong><small data-i18n="stat1">ПРОЕКТОВ</small></div>
       <div class="hero-stat"><strong>03</strong><small data-i18n="stat2">НАПРАВЛЕНИЯ</small></div>
       <div class="hero-stat"><strong>∞</strong><small data-i18n="stat3">ИДЕЙ</small></div>
     </div>
@@ -630,6 +632,12 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
         <p data-i18n="markDesc">Low-poly дрифт-игра в горах с закатной атмосферой, гаражом и мультиплеером.</p>
         <div class="project-type">GAME DEVELOPMENT</div>
       </article>
+      <a class="project-card project-card-link reveal" href="https://moroka-studio.github.io/oroka-create-bot/" target="_blank" rel="noopener noreferrer" aria-label="Открыть MOROKA CREATE BOT">
+        <div class="project-top"><span class="project-number">PROJECT 06</span><span class="status developing" data-i18n="dev">В разработке</span></div>
+        <h3>MOROKA CREATE BOT</h3>
+        <p data-i18n="createBotDesc">Визуальный конструктор VK-ботов без программирования: создание сценариев из блоков, условий и переходов.</p>
+        <div class="project-type">WEB DEVELOPMENT · VK TOOLS</div>
+      </a>
     </div>
   </div>
 </section>
@@ -660,7 +668,7 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
     <h2 class="section-title" data-i18n="factsTitle">MOROKA в цифрах</h2>
     <p class="section-description" data-i18n="factsDesc">Несколько фактов о нашей студии.</p>
     <div class="facts-grid">
-      <div class="fact reveal"><strong>05</strong><span data-i18n="fact1Title">Проектов</span><p data-i18n="fact1Desc">Пять проектов в портфолио студии.</p></div>
+      <div class="fact reveal"><strong>06</strong><span data-i18n="fact1Title">Проектов</span><p data-i18n="fact1Desc">Шесть проектов в портфолио студии.</p></div>
       <div class="fact reveal"><strong>03</strong><span data-i18n="fact2Title">Направления</span><p data-i18n="fact2Desc">Игры, приложения и технологии.</p></div>
       <div class="fact reveal"><strong>05</strong><span data-i18n="fact3Title">Социальных площадок</span><p data-i18n="fact3Desc">VK, YouTube, Telegram, TikTok и GitHub.</p></div>
       <div class="fact reveal"><strong>2026</strong><span data-i18n="fact4Title">Год появления бренда</span><p data-i18n="fact4Desc">Год формирования идеи MOROKA STUDIO.</p></div>
@@ -829,13 +837,14 @@ hero1:"Идеи становятся",hero2:"реальностью.",
 heroDesc:"Мы создаём цифровые продукты, разрабатываем игры и приложения. Каждая большая история начинается с маленькой идеи.",
 heroBtn:"Наши проекты →",storyBtn:"Наша история",
 stat1:"ПРОЕКТОВ",stat2:"НАПРАВЛЕНИЯ",stat3:"ИДЕЙ",
-projectsTitle:"Наши проекты",projectsDesc:"Пять проектов, пять разных идей и множество возможностей для развития.",
+projectsTitle:"Наши проекты",projectsDesc:"Шесть проектов, шесть разных идей и множество возможностей для развития.",
 ready:"Готов",dev:"В разработке",planned:"Планируется",
 autoDesc:"Экономическая игра о покупке, продаже и развитии автомобильного бизнеса.",
 vidDesc:"Веб-приложение с дневником, статистикой, достижениями и инструментами поддержки.",
 aeroxDesc:"Экспериментальный ИИ-проект для анализа игрового процесса Geometry Dash.",
 miniDesc:"Компактная гоночная игра с видом сверху, автомобилями и дрифтом.",
 markDesc:"Low-poly дрифт-игра в горах с закатной атмосферой, гаражом и мультиплеером.",
+createBotDesc:"Визуальный конструктор VK-ботов без программирования: создание сценариев из блоков, условий и переходов.",
 aboutTitle:"О студии",
 about1:"MOROKA STUDIO — независимая цифровая студия, которая занимается разработкой игр, приложений и веб-проектов.",
 about2:"Мы объединяем идеи, дизайн, технологии и эксперименты, чтобы создавать собственные цифровые продукты.",
@@ -845,7 +854,7 @@ v2:"Технологии",vd2:"Изучение современных инст�
 v3:"Качество",vd3:"Внимание к деталям и удобству.",
 v4:"Развитие",vd4:"Постоянное движение вперёд.",
 factsTitle:"MOROKA в цифрах",factsDesc:"Несколько фактов о нашей студии.",
-fact1Title:"Проектов",fact1Desc:"Пять проектов в портфолио студии.",
+fact1Title:"Проектов",fact1Desc:"Шесть проектов в портфолио студии.",
 fact2Title:"Направления",fact2Desc:"Игры, приложения и технологии.",
 fact3Title:"Социальных площадок",fact3Desc:"VK, YouTube, Telegram, TikTok и GitHub.",
 fact4Title:"Год появления бренда",fact4Desc:"Год формирования идеи MOROKA STUDIO.",
@@ -904,13 +913,14 @@ hero1:"Ideas become",hero2:"reality.",
 heroDesc:"We create digital products, develop games and applications. Every great story begins with a small idea.",
 heroBtn:"Our projects →",storyBtn:"Our story",
 stat1:"PROJECTS",stat2:"DIRECTIONS",stat3:"IDEAS",
-projectsTitle:"Our projects",projectsDesc:"Five projects, five different ideas and countless opportunities to grow.",
+projectsTitle:"Our projects",projectsDesc:"Six projects, six different ideas and countless opportunities to grow.",
 ready:"Completed",dev:"In development",planned:"Planned",
 autoDesc:"An economic game about buying, selling and building an automotive business.",
 vidDesc:"A web application featuring a journal, statistics, achievements and support tools.",
 aeroxDesc:"An experimental AI project for analyzing Geometry Dash gameplay.",
 miniDesc:"A compact top-down racing game featuring cars and drifting.",
 markDesc:"A low-poly mountain drifting game with sunset atmosphere, a garage and multiplayer.",
+createBotDesc:"A visual no-code VK bot builder for creating scenarios with blocks, conditions and transitions.",
 aboutTitle:"About the studio",
 about1:"MOROKA STUDIO is an independent digital studio focused on developing games, applications and web projects.",
 about2:"We combine ideas, design, technology and experimentation to create our own digital products.",
@@ -920,7 +930,7 @@ v2:"Technology",vd2:"Exploring modern tools.",
 v3:"Quality",vd3:"Attention to detail and usability.",
 v4:"Growth",vd4:"Always moving forward.",
 factsTitle:"MOROKA in numbers",factsDesc:"A few facts about our studio.",
-fact1Title:"Projects",fact1Desc:"Five projects in the studio portfolio.",
+fact1Title:"Projects",fact1Desc:"Six projects in the studio portfolio.",
 fact2Title:"Directions",fact2Desc:"Games, applications and technology.",
 fact3Title:"Social platforms",fact3Desc:"VK, YouTube, Telegram, TikTok and GitHub.",
 fact4Title:"Brand established",fact4Desc:"The year the MOROKA STUDIO idea took shape.",
