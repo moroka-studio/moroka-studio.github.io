@@ -66,6 +66,7 @@ header{
   display:flex;
   align-items:center;
   justify-content:space-between;
+  position:relative;
 }
 .logo{
   font-size:19px;
@@ -81,6 +82,21 @@ header{
   transition:.25s;
 }
 .nav-links a:hover{color:white}
+.nav-links a:focus-visible,.lang button:focus-visible,.menu-toggle:focus-visible,.btn:focus-visible,.social:focus-visible{
+  outline:2px solid var(--purple);
+  outline-offset:4px;
+}
+.menu-toggle{
+  display:none;
+  width:40px;height:40px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  cursor:pointer;
+  font-size:20px;
+  line-height:1;
+}
 
 .lang{
   display:flex;
@@ -478,7 +494,35 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
 }
 @media(max-width:650px){
   .nav{height:68px}
-  .nav-links{display:none}
+  .menu-toggle{display:grid;place-items:center}
+  .nav-right{gap:10px}
+  .nav-links{
+    display:flex;
+    position:absolute;
+    top:calc(100% + 1px);
+    left:0;right:0;
+    padding:14px;
+    flex-direction:column;
+    gap:0;
+    background:rgba(12,11,19,.97);
+    border:1px solid var(--border);
+    border-top:0;
+    border-radius:0 0 14px 14px;
+    box-shadow:0 18px 35px rgba(0,0,0,.28);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translateY(-8px);
+    transition:opacity .2s,transform .2s,visibility .2s;
+  }
+  header.menu-open .nav-links{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translateY(0);
+  }
+  .nav-links a{font-size:12px;padding:13px 10px;border-radius:8px}
+  .nav-links a:hover{background:rgba(162,135,255,.09)}
   .hero{min-height:700px}
   .hero h1{letter-spacing:-2px}
   section{padding:80px 0}
@@ -512,13 +556,14 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
   <div class="container nav">
     <a class="logo" href="#home">MOROKA<span>.</span></a>
     <div class="nav-right">
-      <nav class="nav-links">
+      <nav class="nav-links" id="siteNav">
         <a href="#home" data-i18n="navHome">Главная</a>
         <a href="#projects" data-i18n="navProjects">Проекты</a>
         <a href="#about" data-i18n="navAbout">О студии</a>
         <a href="#story" data-i18n="navStory">Наша история</a>
         <a href="#contact" data-i18n="navContact">Контакты</a>
       </nav>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-controls="siteNav" aria-expanded="false">☰</button>
       <div class="lang">
         <button id="ruBtn" class="active" onclick="setLanguage('ru')">RU</button>
         <button id="enBtn" onclick="setLanguage('en')">EN</button>
@@ -929,6 +974,28 @@ contactTitle:"Find us online",contactDesc:"Follow the development of MOROKA STUD
 rights:"All rights reserved."
 }
 };
+
+const menuToggle=document.getElementById("menuToggle");
+const siteHeader=document.querySelector("header");
+
+function closeMenu(){
+  if(!menuToggle||!siteHeader)return;
+  siteHeader.classList.remove("menu-open");
+  menuToggle.setAttribute("aria-expanded","false");
+  menuToggle.setAttribute("aria-label",currentLanguage==="ru"?"Открыть меню":"Open menu");
+  menuToggle.textContent="☰";
+}
+
+if(menuToggle&&siteHeader){
+  menuToggle.addEventListener("click",()=>{
+    const isOpen=siteHeader.classList.toggle("menu-open");
+    menuToggle.setAttribute("aria-expanded",String(isOpen));
+    menuToggle.setAttribute("aria-label",isOpen?(currentLanguage==="ru"?"Закрыть меню":"Close menu"):(currentLanguage==="ru"?"Открыть меню":"Open menu"));
+    menuToggle.textContent=isOpen?"×":"☰";
+  });
+  document.querySelectorAll("#siteNav a").forEach(link=>link.addEventListener("click",closeMenu));
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();});
+}
 
 let currentLanguage="ru";
 let switching=false;
