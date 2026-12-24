@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "studio": "MOROKA STUDIO",
-  "updatedAt": "2026-12-25T00:55:00Z",
+  "updatedAt": "2026-12-24T21:58:48.131Z",
   "apps": {
     "com.moroka.aeroxai": {
       "name": "AEROX AI",
-      "versionCode": 2,
-      "versionName": "0.1.1",
-      "releaseNotes": "Тест обновления: проверка уведомления об установке новой версии.",
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "releaseNotes": "Текущая опубликованная версия. Следующее обновление появится после выпуска подписанного APK.",
       "downloadUrl": "",
       "mandatory": false
     },
