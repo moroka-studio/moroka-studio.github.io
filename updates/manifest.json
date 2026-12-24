@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "studio": "MOROKA STUDIO",
+  "updatedAt": "2026-12-25T00:00:00Z",
+  "apps": {
+    "com.moroka.aeroxai": {
+      "name": "AEROX AI",
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "releaseNotes": "Первая версия системы обновлений будет включена в следующую сборку.",
+      "downloadUrl": "https://github.com/moroka-studio/aerox-ai/releases/latest/download/AEROX-AI.apk",
+      "mandatory": false
+    },
+    "com.moroka.autodiler": {
+      "name": "AutoDiler Simulator",
+      "versionCode": 2,
+      "versionName": "1.0.1",
+      "releaseNotes": "Первая версия системы обновлений будет включена в следующую сборку.",
+      "downloadUrl": "https://github.com/moroka-studio/autodiler-simulator/releases/latest/download/AutoDiler-Simulator.apk",
+      "mandatory": false
+    }
+  }
+}
