@@ -586,12 +586,36 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
     animation-duration:.01ms!important;
   }
 }
+.winter-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  margin-top:18px;padding:9px 14px;
+  border:1px solid rgba(190,215,255,.2);
+  border-radius:30px;background:rgba(145,180,230,.07);
+  color:#d6e5ff;font-size:10px;font-weight:800;letter-spacing:1.5px;
+  box-shadow:0 0 28px rgba(125,165,230,.08);
+}
+.winter-badge span{font-size:15px;color:#b9d7ff}
+.snow-layer{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden;opacity:.5}
+.snow-layer::before,.snow-layer::after{
+  content:"";position:absolute;inset:-100% 0 0;
+  background-image:
+    radial-gradient(2px 2px at 30px 40px,rgba(235,243,255,.8) 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 110px 160px,rgba(210,230,255,.75) 50%,transparent 100%),
+    radial-gradient(2px 2px at 210px 90px,rgba(255,255,255,.65) 50%,transparent 100%),
+    radial-gradient(1px 1px at 280px 220px,rgba(220,235,255,.8) 50%,transparent 100%);
+  background-size:320px 280px;
+  animation:snowfall 22s linear infinite;
+}
+.snow-layer::after{background-size:430px 360px;opacity:.55;transform:scale(1.2);animation-duration:32s;animation-delay:-12s}
+@keyframes snowfall{from{transform:translateY(-15%)}to{transform:translateY(65%)}}
+@media(prefers-reduced-motion:reduce){.snow-layer{display:none}}
 </style>
 </head>
 
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
 <div class="background-glow"></div>
+<div class="snow-layer" aria-hidden="true"></div>
 
 <header>
   <div class="container nav">
@@ -620,6 +644,7 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
 <section class="hero" id="home">
   <div class="container hero-content reveal">
     <div class="eyebrow">INDEPENDENT DIGITAL STUDIO</div>
+    <div class="winter-badge"><span>✦</span><span data-i18n="newYearBadge">НОВОГОДНЕЕ ОБНОВЛЕНИЕ · 2027</span><span>✦</span></div>
     <h1>
       <span class="gradient" data-i18n="hero1">Идеи становятся</span><br>
       <span class="gradient" data-i18n="hero2">реальностью.</span>
@@ -906,6 +931,7 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
 <script>
 const translations={
 ru:{
+newYearBadge:"НОВОГОДНЕЕ ОБНОВЛЕНИЕ · 2027",
 navHome:"Главная",navProjects:"Проекты",navUpdates:"Обновления",navFacts:"Статистика",navAbout:"О студии",navStory:"Наша история",navContact:"Контакты",
 hero1:"Идеи становятся",hero2:"реальностью.",
 heroDesc:"Мы создаём цифровые продукты, разрабатываем игры и приложения. Каждая большая история начинается с маленькой идеи.",
@@ -986,6 +1012,7 @@ contactTitle:"Центр связи",contactDesc:"Выберите удобны�
 rights:"Все права защищены."
 },
 en:{
+newYearBadge:"NEW YEAR UPDATE · 2027",
 navHome:"Home",navProjects:"Projects",navUpdates:"Updates",navFacts:"Stats",navAbout:"About",navStory:"Our story",navContact:"Contact",
 hero1:"Ideas become",hero2:"reality.",
 heroDesc:"We create digital products, develop games and applications. Every great story begins with a small idea.",
