@@ -455,6 +455,44 @@ section{padding:105px 0;scroll-margin-top:75px}
   line-height:1.9;
 }
 
+
+.updates-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:38px;
+}
+.update-card{
+  padding:27px;
+  min-height:205px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--panel);
+  backdrop-filter:blur(10px);
+  transition:.25s;
+}
+.update-card:hover{transform:translateY(-4px);border-color:rgba(162,135,255,.5)}
+.update-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
+.update-meta time{font-size:10px;color:var(--muted)}
+.update-tag,.contact-kind{font-size:9px;letter-spacing:1.5px;font-weight:800;color:var(--purple)}
+.update-card h3{font-size:19px;margin-bottom:10px}
+.update-card p{font-size:12px;line-height:1.9;color:var(--muted)}
+.updates-note{margin-top:18px;color:var(--muted);font-size:10px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:38px}
+.contact-card{
+  display:flex;flex-direction:column;align-items:flex-start;
+  min-height:235px;padding:25px;
+  border:1px solid var(--border);border-radius:15px;
+  background:var(--panel);backdrop-filter:blur(10px);
+  transition:.25s;
+}
+.contact-card:hover{transform:translateY(-4px);border-color:var(--purple)}
+.contact-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(150,116,255,.12);color:var(--purple);font-size:20px;margin-bottom:20px}
+.contact-card .contact-kind{margin-bottom:10px}
+.contact-card strong{font-size:19px}
+.contact-card p{font-size:11px;line-height:1.8;color:var(--muted);margin:9px 0 18px}
+.contact-link{margin-top:auto;color:#c2b2ff;font-size:10px;font-weight:800}
+
 .social-grid{
   display:grid;
   grid-template-columns:repeat(5,1fr);
@@ -528,7 +566,8 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
   .hero{min-height:700px}
   .hero h1{letter-spacing:-2px}
   section{padding:80px 0}
-  .project-grid,.about-grid,.archive-grid{grid-template-columns:1fr}
+  .project-grid,.about-grid,.archive-grid,.updates-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
   .about-grid{gap:30px}
   .directions-grid{grid-template-columns:1fr}
   .facts-grid{grid-template-columns:1fr 1fr}
@@ -561,6 +600,8 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
       <nav class="nav-links" id="siteNav">
         <a href="#home" data-i18n="navHome">Главная</a>
         <a href="#projects" data-i18n="navProjects">Проекты</a>
+        <a href="#updates" data-i18n="navUpdates">Обновления</a>
+        <a href="#facts" data-i18n="navFacts">Статистика</a>
         <a href="#about" data-i18n="navAbout">О студии</a>
         <a href="#story" data-i18n="navStory">Наша история</a>
         <a href="#contact" data-i18n="navContact">Контакты</a>
@@ -654,6 +695,28 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
   </div>
 </section>
 
+
+<section id="updates">
+  <div class="container">
+    <div class="section-label">LATEST NEWS</div>
+    <h2 class="section-title" data-i18n="updatesTitle">Обновления студии</h2>
+    <p class="section-description" data-i18n="updatesDesc">Последние изменения в проектах и жизни MOROKA STUDIO.</p>
+    <div class="updates-grid">
+      <article class="update-card reveal">
+        <div class="update-meta"><span class="update-tag" data-i18n="updateProduct">ПРОДУКТ</span><time datetime="2026-12-27">27.12.2026</time></div>
+        <h3>MOROKA ONE</h3>
+        <p data-i18n="updateOne">Расширен набор инструментов для работы с файлами: добавлены пакетная обработка, конвертация, сравнение и выбор инструмента через меню.</p>
+      </article>
+      <article class="update-card reveal">
+        <div class="update-meta"><span class="update-tag" data-i18n="updateStudio">СТУДИЯ</span><time datetime="2026-12-27">27.12.2026</time></div>
+        <h3>MOROKA STUDIO</h3>
+        <p data-i18n="updateSite">Обновлён список проектов на сайте студии — портфолио теперь объединяет восемь направлений разработки.</p>
+      </article>
+    </div>
+    <p class="updates-note" data-i18n="updatesNote">Лента будет пополняться по мере выхода заметных обновлений.</p>
+  </div>
+</section>
+
 <section id="about">
   <div class="container">
     <div class="section-label">WHO WE ARE</div>
@@ -674,7 +737,7 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
   </div>
 </section>
 
-<section class="section-dark">
+<section class="section-dark" id="facts">
   <div class="container">
     <div class="section-label">STUDIO FACTS</div>
     <h2 class="section-title" data-i18n="factsTitle">MOROKA в цифрах</h2>
@@ -819,15 +882,26 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
 
 <section class="section-dark" id="contact">
   <div class="container">
-    <div class="section-label">FIND US ONLINE</div>
-    <h2 class="section-title" data-i18n="contactTitle">Мы в сети</h2>
-    <p class="section-description" data-i18n="contactDesc">Следите за развитием MOROKA STUDIO и нашими проектами.</p>
+    <div class="section-label">CONTACT CENTER</div>
+    <h2 class="section-title" data-i18n="contactTitle">Центр связи</h2>
+    <p class="section-description" data-i18n="contactDesc">Выберите удобный способ связаться с MOROKA STUDIO.</p>
+    <div class="contact-grid">
+      <a class="contact-card reveal" href="https://t.me/morokastudio" target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon">↗</span><span class="contact-kind" data-i18n="contactGeneral">ОБЩИЕ ВОПРОСЫ</span>
+        <strong>Telegram</strong><p data-i18n="contactTelegram">Новости студии, вопросы и предложения.</p><span class="contact-link" data-i18n="contactOpen">Открыть канал →</span>
+      </a>
+      <a class="contact-card reveal" href="https://vk.ru/marokastudio" target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon">✉</span><span class="contact-kind" data-i18n="contactOrders">ЗАКАЗЫ И СОТРУДНИЧЕСТВО</span>
+        <strong>VK</strong><p data-i18n="contactVk">Обсуждение разработки сайтов и сотрудничества.</p><span class="contact-link" data-i18n="contactOpen">Открыть сообщество →</span>
+      </a>
+      <a class="contact-card reveal" href="https://github.com/moroka-studio" target="_blank" rel="noopener noreferrer">
+        <span class="contact-icon">⌘</span><span class="contact-kind" data-i18n="contactDev">РАЗРАБОТКА</span>
+        <strong>GitHub</strong><p data-i18n="contactGithub">Репозитории, технические вопросы и предложения по проектам.</p><span class="contact-link" data-i18n="contactOpen">Открыть GitHub →</span>
+      </a>
+    </div>
     <div class="social-grid reveal">
-      <a class="social" href="https://vk.ru/marokastudio" target="_blank" rel="noopener noreferrer"><strong>VK</strong><span>VKontakte</span></a>
       <a class="social" href="https://youtube.com/@morokastudio" target="_blank" rel="noopener noreferrer"><strong>YouTube</strong><span>Video platform</span></a>
-      <a class="social" href="https://t.me/morokastudio" target="_blank" rel="noopener noreferrer"><strong>Telegram</strong><span>Community</span></a>
       <a class="social" href="https://www.tiktok.com/@morokostudio" target="_blank" rel="noopener noreferrer"><strong>TikTok</strong><span>Short videos</span></a>
-      <a class="social" href="https://github.com/moroka-studio" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong><span>Development</span></a>
     </div>
   </div>
 </section>
@@ -844,7 +918,7 @@ footer{padding:30px 0;border-top:1px solid var(--border)}
 <script>
 const translations={
 ru:{
-navHome:"Главная",navProjects:"Проекты",navAbout:"О студии",navStory:"Наша история",navContact:"Контакты",
+navHome:"Главная",navProjects:"Проекты",navUpdates:"Обновления",navFacts:"Статистика",navAbout:"О студии",navStory:"Наша история",navContact:"Контакты",
 hero1:"Идеи становятся",hero2:"реальностью.",
 heroDesc:"Мы создаём цифровые продукты, разрабатываем игры и приложения. Каждая большая история начинается с маленькой идеи.",
 heroBtn:"Наши проекты →",storyBtn:"Наша история",
@@ -868,7 +942,7 @@ v1:"Креативность",vd1:"Новые идеи и нестандартн
 v2:"Технологии",vd2:"Изучение современных инструментов.",
 v3:"Качество",vd3:"Внимание к деталям и удобству.",
 v4:"Развитие",vd4:"Постоянное движение вперёд.",
-factsTitle:"MOROKA в цифрах",factsDesc:"Несколько фактов о нашей студии.",
+factsTitle:"MOROKA в цифрах",factsDesc:"Коротко о масштабе и направлениях студии.",
 fact1Title:"Проектов",fact1Desc:"Восемь проектов в портфолио студии.",
 fact2Title:"Направления",fact2Desc:"Игры, приложения и технологии.",
 fact3Title:"Социальных площадок",fact3Desc:"VK, YouTube, Telegram, TikTok и GitHub.",
@@ -919,11 +993,12 @@ archive2:"История создания веб-приложения, его ф
 archive3:"Эксперименты с компьютерным зрением и моделями обнаружения объектов.",
 archive4:"Игровые концепции, механики и визуальные решения.",
 archiveNote:"В будущем здесь появятся реальные скриншоты, ранние версии, концепции и материалы разработки.",
-contactTitle:"Мы в сети",contactDesc:"Следите за развитием MOROKA STUDIO и нашими проектами.",
+updatesTitle:"Обновления студии",updatesDesc:"Последние изменения в проектах и жизни MOROKA STUDIO.",updateProduct:"ПРОДУКТ",updateStudio:"СТУДИЯ",updateOne:"Расширен набор инструментов для работы с файлами: добавлены пакетная обработка, конвертация, сравнение и выбор инструмента через меню.",updateSite:"Обновлён список проектов на сайте студии — портфолио теперь объединяет восемь направлений разработки.",updatesNote:"Лента будет пополняться по мере выхода заметных обновлений.",
+contactTitle:"Центр связи",contactDesc:"Выберите удобный способ связаться с MOROKA STUDIO.",contactGeneral:"ОБЩИЕ ВОПРОСЫ",contactOrders:"ЗАКАЗЫ И СОТРУДНИЧЕСТВО",contactDev:"РАЗРАБОТКА",contactTelegram:"Новости студии, вопросы и предложения.",contactVk:"Обсуждение разработки сайтов и сотрудничества.",contactGithub:"Репозитории, технические вопросы и предложения по проектам.",contactOpen:"Перейти →",
 rights:"Все права защищены."
 },
 en:{
-navHome:"Home",navProjects:"Projects",navAbout:"About",navStory:"Our story",navContact:"Contact",
+navHome:"Home",navProjects:"Projects",navUpdates:"Updates",navFacts:"Stats",navAbout:"About",navStory:"Our story",navContact:"Contact",
 hero1:"Ideas become",hero2:"reality.",
 heroDesc:"We create digital products, develop games and applications. Every great story begins with a small idea.",
 heroBtn:"Our projects →",storyBtn:"Our story",
@@ -947,7 +1022,7 @@ v1:"Creativity",vd1:"New ideas and unconventional solutions.",
 v2:"Technology",vd2:"Exploring modern tools.",
 v3:"Quality",vd3:"Attention to detail and usability.",
 v4:"Growth",vd4:"Always moving forward.",
-factsTitle:"MOROKA in numbers",factsDesc:"A few facts about our studio.",
+factsTitle:"MOROKA in numbers",factsDesc:"A quick overview of the studio and its fields.",
 fact1Title:"Projects",fact1Desc:"Eight projects in the studio portfolio.",
 fact2Title:"Directions",fact2Desc:"Games, applications and technology.",
 fact3Title:"Social platforms",fact3Desc:"VK, YouTube, Telegram, TikTok and GitHub.",
@@ -998,7 +1073,8 @@ archive2:"The story of the web application, its features and interface.",
 archive3:"Experiments with computer vision and object detection models.",
 archive4:"Game concepts, mechanics and visual decisions.",
 archiveNote:"Real screenshots, early versions, concepts and development materials will be added here in the future.",
-contactTitle:"Find us online",contactDesc:"Follow the development of MOROKA STUDIO and our projects.",
+updatesTitle:"Studio updates",updatesDesc:"The latest changes across MOROKA STUDIO and its projects.",updateProduct:"PRODUCT",updateStudio:"STUDIO",updateOne:"The file toolkit has been expanded with batch processing, conversion, comparison and a menu for choosing tools.",updateSite:"The studio website portfolio has been updated and now brings together eight development projects.",updatesNote:"This feed will be updated as notable changes are released.",
+contactTitle:"Contact center",contactDesc:"Choose a convenient way to contact MOROKA STUDIO.",contactGeneral:"GENERAL QUESTIONS",contactOrders:"ORDERS & COLLABORATION",contactDev:"DEVELOPMENT",contactTelegram:"Studio news, questions and suggestions.",contactVk:"Discuss website development and collaboration.",contactGithub:"Repositories, technical questions and project suggestions.",contactOpen:"Open →",
 rights:"All rights reserved."
 }
 };
